@@ -1,0 +1,108 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+
+interface Props {
+  cover?: ImageMetadata;
+  /** Shown instead of cover in the dark theme. */
+  coverDark?: ImageMetadata;
+  coverAlt?: string;
+  sizes?: string;
+  widths?: number[];
+  /** Wrap each image in a link to its full-size file, opened in a new tab. */
+  linked?: boolean;
+}
+
+const {
+  cover,
+  coverDark,
+  coverAlt,
+  sizes = "(max-width: 760px) 100vw, 50vw",
+  widths = [480, 800, 1200],
+  linked = false,
+} = Astro.props;
+// Vectors scale on their own; a srcset would only copy the same SVG several times.
+const responsive = (image: ImageMetadata) =>
+  image.format === "svg" ? {} : { widths, sizes };
+// The theme class sits on the outermost element, so a hidden image hides its link too.
+const images = cover
+  ? coverDark
+    ? [
+        { image: cover, theme: "cover--light" },
+        { image: coverDark, theme: "cover--dark" },
+      ]
+    : [{ image: cover, theme: undefined }]
+  : [];
+---
+
+{images.length ? (
+  images.map(({ image, theme }) =>
+    linked ? (
+      <a
+        class:list={["cover-link", theme]}
+        href={image.src}
+        target="_blank"
+        rel="noopener"
+        aria-label={`Open full-size image (opens in a new tab)${coverAlt ? `: ${coverAlt}` : ""}`}
+      >
+        {/* Detail pages show the cover near the top, so it is the LCP image: no lazy load. */}
+        <Image
+          class="cover"
+          src={image}
+          alt={coverAlt ?? ""}
+          loading="eager"
+          {...responsive(image)}
+        />
+      </a>
+    ) : (
+      <Image
+        class:list={["cover", theme]}
+        src={image}
+        alt={coverAlt ?? ""}
+        {...responsive(image)}
+      />
+    ),
+  )
+) : (
+  <div class="cover cover--empty" aria-hidden="true" />
+)}
+
+<style>
+  .cover {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-block-end: 1px solid var(--color-line);
+  }
+  .cover-link {
+    display: block;
+  }
+  /* The frame around the cover clips overflow, so draw the focus ring inside. */
+  .cover-link:focus-visible {
+    outline-offset: -3px;
+  }
+  /* Same rule as the colour tokens: data-theme wins, otherwise the system scheme.
+     The hidden image is display: none so screen readers announce only one. */
+  .cover--dark {
+    display: none;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .cover--light {
+      display: none;
+    }
+    :global(:root:not([data-theme="light"])) .cover--dark {
+      display: block;
+    }
+  }
+  :global(:root[data-theme="dark"]) .cover--light {
+    display: none;
+  }
+  :global(:root[data-theme="dark"]) .cover--dark {
+    display: block;
+  }
+  .cover--empty {
+    background: var(--color-surface);
+  }
+</style>

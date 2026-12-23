@@ -1,0 +1,58 @@
+---
+import MainNav from "./MainNav.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+---
+
+<div class="site-header">
+  <a class="brand" href="/" rel="home">
+    {name}
+  </a>
+  <div class="top">
+    <MainNav />
+    <ThemeToggle />
+  </div>
+</div>
+
+<style>
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+  .brand {
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  /* Phones: brand and switch share the top row, the menu gets a full row below. */
+  @media (max-width: 760px) {
+    .site-header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: var(--space-1) var(--space-2);
+    }
+    .top {
+      display: contents;
+    }
+    .top > :global(.theme-toggle) {
+      grid-row: 1;
+      grid-column: 2;
+    }
+    .top > :global(.menu) {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

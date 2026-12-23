@@ -1,0 +1,67 @@
+---
+interface Props {
+  roles: string[];
+}
+
+const { roles } = Astro.props;
+---
+
+<p class="role">
+  <span class="sr-only">{roles.join(", ")}</span>
+  <span class="track" aria-hidden="true" data-roles>
+    {roles.map((role, i) => (
+      <span class:list={{ "is-active": i === 0 }}>{role}</span>
+    ))}
+  </span>
+</p>
+
+<script>
+  const INTERVAL_MS = 1500;
+
+  document.querySelectorAll<HTMLElement>("[data-roles]").forEach((track) => {
+    const items = [...track.children];
+    if (
+      items.length < 2 ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
+    let current = 0;
+    // One round, then it rests on the first role. Keep roles × interval + 0.5 s under 5 s (WCAG 2.2.2).
+    const timer = setInterval(() => {
+      items[current].classList.replace("is-active", "is-leaving");
+      const leaving = items[current];
+      current = (current + 1) % items.length;
+      items[current].classList.add("is-active");
+      setTimeout(() => leaving.classList.remove("is-leaving"), 500);
+      if (current === 0) clearInterval(timer);
+    }, INTERVAL_MS);
+  });
+</script>
+
+<style>
+  .role {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: clamp(1rem, 1.3vw, 1.25rem);
+    color: var(--color-accent);
+  }
+  .track {
+    display: inline-grid;
+    overflow: hidden;
+  }
+  .track > span {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transform: translateY(100%);
+    transition:
+      transform 500ms ease,
+      opacity 500ms ease;
+  }
+  .track > .is-active {
+    opacity: 1;
+    transform: none;
+  }
+  .track > .is-leaving {
+    transform: translateY(-100%);
+  }
+</style>

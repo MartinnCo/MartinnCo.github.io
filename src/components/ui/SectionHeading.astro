@@ -1,0 +1,28 @@
+---
+interface Props {
+  id: string;
+  lead: string;
+  rest?: string;
+}
+
+const { id, lead, rest } = Astro.props;
+---
+
+<h2 id={id} class="section-heading">
+  <span>{lead}</span>
+  {rest && <span class="rest">{rest}</span>}
+</h2>
+
+<style>
+  .section-heading {
+    margin: 0 0 var(--space-5);
+    display: grid;
+    font-size: clamp(2.75rem, 7vw, 6.5rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+  }
+  .rest {
+    color: var(--color-muted);
+  }
+</style>

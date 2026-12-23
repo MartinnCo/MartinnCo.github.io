@@ -1,0 +1,96 @@
+import { defineCollection, type SchemaContext } from "astro:content";
+import { file, glob } from "astro/loaders";
+import { z } from "astro/zod";
+
+const optionalUrl = z.url().or(z.literal(""));
+
+// Card fields shared by experience and projects; no cover means a placeholder is shown.
+// coverDark, when set, replaces cover in the dark theme.
+const cardFields = (image: SchemaContext["image"]) => ({
+  cover: image().optional(),
+  coverDark: image().optional(),
+  coverAlt: z.string().optional(),
+  demoUrl: z.url().optional(),
+});
+
+const experience = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/experience" }),
+  schema: ({ image }) =>
+    z.object({
+      ...cardFields(image),
+      title: z.string(),
+      summary: z.string(),
+      role: z.string(),
+      period: z.string(),
+      client: z.string(),
+      stack: z.array(z.string()),
+      featured: z.boolean(),
+      order: z.number().int(),
+    }),
+});
+
+const projects = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/projects" }),
+  schema: ({ image }) =>
+    z.object({
+      ...cardFields(image),
+      title: z.string(),
+      summary: z.string(),
+      role: z.string().optional(),
+      status: z.literal("In progress").optional(),
+      stage: z.string().optional(),
+      period: z.string(),
+      context: z.string().optional(),
+      stack: z.array(z.string()),
+      repo: optionalUrl,
+      featured: z.boolean(),
+      order: z.number().int(),
+    }),
+});
+
+const learning = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/learning" }),
+  schema: z.object({
+    title: z.string(),
+    type: z.string(),
+    source: z.string(),
+    url: optionalUrl,
+    oneLine: z.string(),
+    stack: z.array(z.string()),
+    order: z.number().int(),
+  }),
+});
+
+const site = defineCollection({
+  loader: file("./src/content/site/profile.yaml"),
+  schema: z.object({
+    name: z.string(),
+    headline: z.string(),
+    intro: z.string(),
+    roles: z.array(z.string()).min(1),
+    stats: z.array(
+      z
+        .object({
+          count: z.number().int().nonnegative().optional(),
+          suffix: z.string().optional(),
+          text: z.string().optional(),
+          label: z.string(),
+        })
+        .refine((s) => (s.count === undefined) !== (s.text === undefined), {
+          message: "A stat needs exactly one of count or text",
+        }),
+    ),
+    about: z.object({ bio: z.string(), plan: z.string() }),
+    contactLine: z.string(),
+    email: z.email(),
+    linkedin: z.url(),
+    github: z.url(),
+  }),
+});
+
+export const collections = {
+  experience,
+  projects,
+  learning,
+  site,
+};

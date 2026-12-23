@@ -1,0 +1,48 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/ui/SiteHeader.astro";
+import { getProfile } from "../lib/profile";
+
+const profile = await getProfile();
+---
+
+<BaseLayout
+  title={`Page not found · ${profile.name}`}
+  description="This page does not exist."
+>
+  <header class="page-header">
+    <SiteHeader name={profile.name} />
+  </header>
+  <main id="main" class="not-found">
+    <h1>Page not found.</h1>
+    <p>The link may be old, or the page has moved.</p>
+    <div class="button-row">
+      <a class="button button--primary" href="/">
+        Back to home
+      </a>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .page-header {
+    padding: var(--space-page) var(--gutter) 0;
+  }
+  .not-found {
+    padding: var(--space-section) var(--gutter);
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(2.25rem, 5vw, 4rem);
+    font-weight: 650;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+  p {
+    margin: 0;
+    color: var(--color-muted);
+  }
+</style>

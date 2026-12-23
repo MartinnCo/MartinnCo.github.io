@@ -1,0 +1,50 @@
+---
+const NAV = [
+  { href: "/#experience", label: "Experience" },
+  { href: "/#projects", label: "Projects" },
+  { href: "/#about", label: "About" },
+  { href: "/#contact", label: "Contact" },
+];
+---
+
+<nav class="menu" aria-label="Main">
+  {NAV.map((item) => (
+    <a href={item.href}>
+      <span data-label={item.label}>{item.label}</span>
+    </a>
+  ))}
+</nav>
+
+<style>
+  .menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+  }
+  .menu a {
+    display: inline-block;
+    overflow: hidden;
+    color: var(--color-muted);
+    text-decoration: none;
+  }
+  /* The label slides up and a copy in the hover colour slides in from below. */
+  .menu span {
+    position: relative;
+    display: block;
+    transition: transform var(--duration) ease;
+  }
+  .menu span::after {
+    content: attr(data-label);
+    position: absolute;
+    inset: 100% 0 auto;
+    color: var(--color-accent-2);
+  }
+  .menu a:is(:hover, :focus-visible) span {
+    transform: translateY(-100%);
+  }
+  @media (max-width: 760px) {
+    .menu {
+      gap: var(--space-1) var(--space-2);
+    }
+  }
+</style>

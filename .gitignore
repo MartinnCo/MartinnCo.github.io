@@ -1,0 +1,26 @@
+# build & deps
+node_modules/
+dist/
+.astro/
+
+# secrets & private
+.env
+.env.*
+.private/
+
+# local artifacts
+screenshots/
+graphify-out/
+.playwright-cli/
+.taste-skill/
+docs/references/
+
+# skills installed into the project (travel via SSD, not git)
+.agents/
+.claude/skills/
+*.skill
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,0 +1,74 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import SectionHeading from "../ui/SectionHeading.astro";
+
+interface Props {
+  about: CollectionEntry<"site">["data"]["about"];
+}
+
+const { about } = Astro.props;
+
+const learning = (await getCollection("learning")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<section class="section" aria-labelledby="about">
+  <SectionHeading id="about" lead="About" rest="me." />
+  <div class="columns">
+    <div class="text">
+      <p class="bio">{about.bio}</p>
+      <p>{about.plan}</p>
+    </div>
+    <div class="side">
+      <h3>Learning</h3>
+      <ul class="learning">
+        {learning.map(({ data }) => (
+          <li>{data.oneLine}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .columns {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: var(--space-5);
+  }
+  .text p {
+    margin: 0 0 var(--space-3);
+    max-inline-size: 60ch;
+    color: var(--color-muted);
+    font-size: 1.125rem;
+  }
+  .text .bio {
+    color: var(--color-ink);
+    font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+    line-height: 1.4;
+  }
+  h3 {
+    margin: 0 0 var(--space-2);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-accent-2);
+  }
+  .learning {
+    margin: 0 0 var(--space-4);
+    padding: 0;
+    list-style: none;
+  }
+  .learning li {
+    padding-block: var(--space-1);
+    border-block-end: 1px dashed var(--color-line);
+    color: var(--color-muted);
+  }
+  @media (max-width: 760px) {
+    .columns {
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+  }
+</style>

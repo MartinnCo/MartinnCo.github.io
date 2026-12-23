@@ -1,0 +1,121 @@
+<button
+  type="button"
+  class="theme-toggle"
+  role="switch"
+  aria-label="Dark mode"
+  aria-checked="false"
+  data-theme-toggle
+  hidden
+>
+  <span class="track" aria-hidden="true">
+    <span class="knob">
+      <svg class="icon-sun" viewBox="0 0 24 24" focusable="false">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" focusable="false">
+        <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"></path>
+      </svg>
+    </span>
+  </span>
+</button>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>(
+    "[data-theme-toggle]",
+  );
+  const root = document.documentElement;
+  const isDark = () =>
+    (root.dataset.theme ??
+      (matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light")) === "dark";
+
+  if (button) {
+    const sync = () => button.setAttribute("aria-checked", String(isDark()));
+    sync();
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      const next = isDark() ? "light" : "dark";
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem("theme", next);
+      } catch {
+        // Storage can be blocked; the choice then lasts for this page only.
+      }
+      sync();
+    });
+  }
+</script>
+
+<style>
+  /* The button is the 44px hit area; the visible switch is the 52×30 track inside it. */
+  .theme-toggle {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+  .theme-toggle[hidden] {
+    display: none;
+  }
+  /* Without light-dark() the colours are fixed, so switching would change nothing. */
+  @supports not (color: light-dark(#000, #fff)) {
+    .theme-toggle {
+      display: none;
+    }
+  }
+  .track {
+    display: block;
+    position: relative;
+    inline-size: 52px;
+    block-size: 30px;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: var(--color-line);
+    transition: border-color var(--duration);
+  }
+  .theme-toggle:hover .track {
+    border-color: var(--color-ink);
+  }
+  .knob {
+    position: absolute;
+    inset-block-start: 2px;
+    inset-inline-start: 2px;
+    display: grid;
+    place-items: center;
+    inline-size: 24px;
+    block-size: 24px;
+    border-radius: 50%;
+    background: var(--color-accent-ink);
+    color: var(--color-accent);
+    box-shadow: 0 1px 3px #0000004d;
+    transition:
+      translate 200ms ease,
+      background-color 200ms ease;
+  }
+  [aria-checked="true"] .knob {
+    translate: 22px 0;
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+  svg {
+    inline-size: 14px;
+    block-size: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  [aria-checked="true"] .icon-sun,
+  [aria-checked="false"] .icon-moon {
+    display: none;
+  }
+</style>

@@ -1,0 +1,7 @@
+src/content/
+.claude/
+.agents/
+.private/
+dist/
+.astro/
+package-lock.json

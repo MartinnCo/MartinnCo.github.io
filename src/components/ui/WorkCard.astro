@@ -1,0 +1,119 @@
+---
+import type { ImageMetadata } from "astro";
+import CardCover from "./CardCover.astro";
+
+export interface CardAction {
+  href: string;
+  label: string;
+  external?: boolean;
+}
+
+interface Props {
+  title: string;
+  kind: string;
+  summary: string;
+  meta?: string;
+  stack: string[];
+  status?: string;
+  cover?: ImageMetadata;
+  coverDark?: ImageMetadata;
+  coverAlt?: string;
+  actions: CardAction[];
+}
+
+const MAX_STACK = 4;
+const MAX_ACTIONS = 2;
+
+const {
+  title,
+  kind,
+  summary,
+  meta,
+  stack,
+  status,
+  cover,
+  coverDark,
+  coverAlt,
+  actions,
+} = Astro.props;
+---
+
+<article class="card">
+  <CardCover cover={cover} coverDark={coverDark} coverAlt={coverAlt} />
+  <div class="body">
+    <div class="labels">
+      <span>{kind}</span>
+      {status && <span class="status">{status}</span>}
+    </div>
+    <h3>{title}</h3>
+    <p class="summary">{summary}</p>
+    {meta && <p class="meta">{meta}</p>}
+    <ul class="stack card-stack" aria-label="Main tools">
+      {stack.slice(0, MAX_STACK).map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+    <div class="actions button-row">
+      {actions.slice(0, MAX_ACTIONS).map((action, i) => (
+        <a
+          class:list={["button", { "button--primary": i === 0 }]}
+          href={action.href}
+          {...(action.external && { rel: "noopener", target: "_blank" })}
+        >
+          {action.label}
+          {action.external && <span class="sr-only">(opens in a new tab)</span>}
+        </a>
+      ))}
+    </div>
+  </div>
+</article>
+
+<style>
+  .card {
+    display: grid;
+    align-content: start;
+    border: 1px solid var(--color-line);
+    border-radius: calc(var(--radius) * 2);
+    background: var(--color-surface);
+    overflow: hidden;
+  }
+  .body {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-3);
+  }
+  .labels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-2);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+  .status {
+    color: var(--color-accent-2);
+  }
+  .status::before {
+    content: "● ";
+  }
+  h3 {
+    margin: 0;
+    font-size: clamp(1.375rem, 2vw, 1.75rem);
+    font-weight: 650;
+    line-height: 1.2;
+  }
+  .summary,
+  .meta {
+    margin: 0;
+    color: var(--color-muted);
+  }
+  .meta {
+    font-size: 0.9375rem;
+  }
+  .card-stack {
+    margin-block-start: var(--space-1);
+  }
+  .actions {
+    margin-block-start: var(--space-2);
+  }
+</style>

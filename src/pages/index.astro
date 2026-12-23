@@ -1,0 +1,23 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import About from "../components/sections/About.astro";
+import Contact from "../components/sections/Contact.astro";
+import Experience from "../components/sections/Experience.astro";
+import Hero from "../components/sections/Hero.astro";
+import Projects from "../components/sections/Projects.astro";
+import StatsStrip from "../components/sections/StatsStrip.astro";
+import { getProfile } from "../lib/profile";
+
+const profile = await getProfile();
+---
+
+<BaseLayout title={profile.name} description={profile.intro}>
+  <Hero profile={profile} />
+  <main id="main">
+    <StatsStrip stats={profile.stats} />
+    <Experience />
+    <Projects />
+    <About about={profile.about} />
+    <Contact profile={profile} />
+  </main>
+</BaseLayout>

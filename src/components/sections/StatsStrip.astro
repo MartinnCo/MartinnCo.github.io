@@ -1,0 +1,150 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  stats: CollectionEntry<"site">["data"]["stats"];
+}
+
+const { stats } = Astro.props;
+
+const cells = stats.map((stat) => ({
+  ...stat,
+  display:
+    stat.count !== undefined
+      ? `${stat.count.toLocaleString("en-US")}${stat.suffix ?? ""}`
+      : (stat.text ?? ""),
+}));
+---
+
+<section class="stats" aria-labelledby="stats-heading" data-stats>
+  <h2 id="stats-heading" class="sr-only">
+    At a glance
+  </h2>
+  <dl>
+    {cells.map((cell) => (
+      <div class:list={{ "is-text": cell.text }}>
+        <dt>{cell.label}</dt>
+        <dd>
+          <span class="sr-only">{cell.display}</span>
+          {/* The final value is in the HTML; the script only animates up to it. */}
+          <span
+            class="value"
+            aria-hidden="true"
+            data-count={cell.count}
+            data-suffix={cell.suffix}
+          >
+            {cell.display}
+          </span>
+        </dd>
+      </div>
+    ))}
+  </dl>
+</section>
+
+<script>
+  const DURATION_MS = 1200;
+  const easeOut = (t: number) => 1 - (1 - t) ** 3;
+
+  const animate = (el: HTMLElement) => {
+    const target = Number(el.dataset.count);
+    const suffix = el.dataset.suffix ?? "";
+    const start = performance.now();
+    const step = (now: number) => {
+      const t = Math.min((now - start) / DURATION_MS, 1);
+      el.textContent = `${Math.round(target * easeOut(t)).toLocaleString("en-US")}${suffix}`;
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  const strip = document.querySelector<HTMLElement>("[data-stats]");
+  if (strip && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        strip
+          .querySelectorAll<HTMLElement>("[data-count]")
+          .forEach((el) => animate(el));
+      },
+      { threshold: 0.4 },
+    );
+    observer.observe(strip);
+  }
+</script>
+
+<style>
+  .stats {
+    border-block: 1px solid var(--color-line);
+    background: var(--color-surface);
+  }
+  /* Three rows per cell (label above, value, label below) so every value lines up. */
+  dl {
+    margin: 0 auto;
+    padding: var(--space-4) var(--gutter);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  dl > div {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: var(--space-1);
+    padding-inline: var(--space-3);
+    border-inline-start: 1px solid var(--color-line);
+  }
+  /* The first column sits on the page edge, in line with the headings. */
+  dl > div:first-child {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+  dt {
+    grid-row: 3;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+  .is-text dt {
+    grid-row: 1;
+    align-self: end;
+  }
+  dd {
+    grid-row: 2;
+    align-self: end;
+    margin: 0;
+  }
+  .value {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: clamp(2.5rem, 4.6vw, 4.75rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-accent);
+  }
+  .is-text .value {
+    font-size: clamp(1.75rem, 3.2vw, 3.25rem);
+    white-space: nowrap;
+  }
+  @supports (background-clip: text) {
+    .value {
+      background: var(--gradient-accent);
+      background-clip: text;
+      color: transparent;
+    }
+  }
+  @media (max-width: 760px) {
+    dl {
+      grid-template-columns: repeat(2, 1fr);
+      row-gap: var(--space-4);
+    }
+    dl > div {
+      padding-inline: var(--space-2);
+    }
+    dl > div:nth-child(odd) {
+      padding-inline-start: 0;
+      border-inline-start: 0;
+    }
+  }
+</style>

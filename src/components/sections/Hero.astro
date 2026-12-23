@@ -1,0 +1,76 @@
+---
+import type { Profile } from "../../lib/profile";
+import ContactActions from "../ui/ContactActions.astro";
+import RotatingRole from "../ui/RotatingRole.astro";
+import SiteHeader from "../ui/SiteHeader.astro";
+
+interface Props {
+  profile: Profile;
+}
+
+const { profile } = Astro.props;
+---
+
+<header class="hero">
+  <SiteHeader name={profile.name} />
+
+  <div class="intro">
+    <RotatingRole roles={profile.roles} />
+    <h1 class="title">{profile.headline}</h1>
+    <p class="context">{profile.intro}</p>
+    <ContactActions profile={profile} />
+  </div>
+</header>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    padding: var(--space-page) var(--gutter) var(--space-4);
+    display: grid;
+    gap: var(--space-5);
+    animation: enter var(--duration-enter) ease-out both;
+  }
+  /* Faint glow at the top-right edge, kept away from the text. */
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: -20vmax -20vmax auto auto;
+    z-index: -1;
+    inline-size: 50vmax;
+    block-size: 50vmax;
+    background: radial-gradient(closest-side, var(--color-glow), transparent);
+    pointer-events: none;
+  }
+  .intro {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .title {
+    margin: 0;
+    /* Two lines on desktop: wide enough for half the headline at this size. */
+    max-inline-size: 18em;
+    font-size: clamp(2.4rem, 4.2vw, 4.25rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+  .context {
+    margin: 0;
+    max-inline-size: 48ch;
+    font-size: clamp(1.125rem, 1.4vw, 1.375rem);
+    color: var(--color-muted);
+  }
+  @keyframes enter {
+    from {
+      opacity: 0;
+    }
+  }
+  @media (max-width: 760px) {
+    .hero {
+      gap: var(--space-4);
+    }
+  }
+</style>

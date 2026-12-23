@@ -1,0 +1,18 @@
+---
+import type { Profile } from "../../lib/profile";
+
+interface Props {
+  profile: Pick<Profile, "email" | "linkedin">;
+}
+
+const { profile } = Astro.props;
+---
+
+<div class="button-row">
+  <a class="button button--primary" href={`mailto:${profile.email}`}>
+    Email me
+  </a>
+  <a class="button" href={profile.linkedin}>
+    LinkedIn
+  </a>
+</div>

@@ -1,0 +1,32 @@
+---
+import { getCollection } from "astro:content";
+import SectionHeading from "../ui/SectionHeading.astro";
+import WorkCard from "../ui/WorkCard.astro";
+
+const experience = (await getCollection("experience")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<section class="section" aria-labelledby="experience">
+  <SectionHeading id="experience" lead="Experience." />
+  <div class="grid">
+    {experience.map((job) => (
+      <WorkCard
+        title={job.data.title}
+        kind={`${job.data.role} · ${job.data.client} · ${job.data.period}`}
+        summary={job.data.summary}
+        stack={job.data.stack}
+        cover={job.data.cover}
+        coverDark={job.data.coverDark}
+        coverAlt={job.data.coverAlt}
+        actions={[
+          { href: `/experience/${job.id}`, label: "View details" },
+          ...(job.data.demoUrl
+            ? [{ href: job.data.demoUrl, label: "Try it", external: true }]
+            : []),
+        ]}
+      />
+    ))}
+  </div>
+</section>
