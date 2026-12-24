@@ -1,0 +1,27 @@
+---
+import monogramDark from "../../assets/brand/monogram-dark.svg?url";
+import monogramLight from "../../assets/brand/monogram-light.svg?url";
+import sealDark from "../../assets/brand/seal-dark.svg?url";
+import sealLight from "../../assets/brand/seal-light.svg?url";
+
+interface Props {
+  variant: "monogram" | "seal";
+  /** Rendered width and height in px. */
+  size: number;
+}
+
+const { variant, size } = Astro.props;
+const [light, dark] =
+  variant === "seal" ? [sealLight, sealDark] : [monogramLight, monogramDark];
+// Lazy, so the browser never fetches the hidden theme's file.
+const image = { alt: "", width: size, height: size, loading: "lazy" } as const;
+---
+
+<img class="theme-light" src={light} {...image} />
+<img class="theme-dark" src={dark} {...image} />
+
+<style>
+  img {
+    flex: none;
+  }
+</style>

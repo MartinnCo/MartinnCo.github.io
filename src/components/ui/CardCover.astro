@@ -30,8 +30,8 @@ const responsive = (image: ImageMetadata) =>
 const images = cover
   ? coverDark
     ? [
-        { image: cover, theme: "cover--light" },
-        { image: coverDark, theme: "cover--dark" },
+        { image: cover, theme: "theme-light" },
+        { image: coverDark, theme: "theme-dark" },
       ]
     : [{ image: cover, theme: undefined }]
   : [];
@@ -89,25 +89,6 @@ const images = cover
   /* The frame around the cover clips overflow, so draw the focus ring inside. */
   .cover-link:focus-visible {
     outline-offset: -3px;
-  }
-  /* Same rule as the colour tokens: data-theme wins, otherwise the system scheme.
-     The hidden image is display: none so screen readers announce only one. */
-  .cover--dark {
-    display: none;
-  }
-  @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme="light"])) .cover--light {
-      display: none;
-    }
-    :global(:root:not([data-theme="light"])) .cover--dark {
-      display: block;
-    }
-  }
-  :global(:root[data-theme="dark"]) .cover--light {
-    display: none;
-  }
-  :global(:root[data-theme="dark"]) .cover--dark {
-    display: block;
   }
   .cover--empty {
     background: var(--color-surface);

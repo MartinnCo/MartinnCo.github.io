@@ -163,6 +163,23 @@ h3 {
   overflow: hidden;
 }
 
+/* Pairs of images, one per theme. Same rule as the colour tokens: data-theme wins,
+   otherwise the system scheme. display: none keeps screen readers to one of them. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .theme-dark {
+    display: none !important;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-light {
+    display: none !important;
+  }
+}
+:root[data-theme="dark"] .theme-light,
+:root[data-theme="light"] .theme-dark {
+  display: none !important;
+}
+
 .skip-link {
   position: absolute;
   inset-block-start: var(--space-1);
