@@ -70,5 +70,9 @@ const ogImage = new URL("/og.png", Astro.site);
     <FloatingMenu />
     <slot />
     <SiteFooter />
+    <script>
+      import { revealOnScroll } from "../lib/reveal";
+      revealOnScroll();
+    </script>
   </body>
 </html>

@@ -237,6 +237,25 @@ h3 {
   color: var(--color-accent-ink);
 }
 
+/* Set by lib/reveal.ts. Opacity and translate only, so the layout never shifts. */
+.reveal-wait {
+  opacity: 0;
+}
+.reveal-in {
+  animation: reveal 450ms ease-out both;
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 1.25rem;
+  }
+}
+@media print {
+  .reveal-wait {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
