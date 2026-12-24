@@ -13,6 +13,15 @@ const cardFields = (image: SchemaContext["image"]) => ({
   demoUrl: z.url().optional(),
 });
 
+// A captioned image that opens full size; imageDark replaces it in the dark theme.
+const figure = (image: SchemaContext["image"]) =>
+  z.object({
+    image: image(),
+    imageDark: image().optional(),
+    alt: z.string(),
+    caption: z.string(),
+  });
+
 const experience = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/experience" }),
   schema: ({ image }) =>
@@ -43,6 +52,16 @@ const projects = defineCollection({
       context: z.string().optional(),
       stack: z.array(z.string()),
       repo: optionalUrl,
+      diagram: figure(image).optional(),
+      results: z
+        .object({
+          points: z.array(z.string()),
+          statsTitle: z.string(),
+          stats: z.array(z.object({ value: z.string(), label: z.string() })),
+          note: z.string(),
+        })
+        .optional(),
+      gallery: z.array(figure(image)).optional(),
       featured: z.boolean(),
       order: z.number().int(),
     }),

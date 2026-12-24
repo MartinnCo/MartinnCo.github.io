@@ -1,5 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
+import Results from "../../components/sections/Results.astro";
+import Gallery from "../../components/ui/Gallery.astro";
 import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
 import { hasDetailPage } from "../../lib/projects";
 
@@ -29,6 +31,19 @@ const { Content } = await render(entry);
   cover={data.cover}
   coverDark={data.coverDark}
   coverAlt={data.coverAlt}
+  repo={data.repo}
 >
   <Content />
+  <Fragment slot="after">
+    {data.diagram && <Gallery items={[data.diagram]} />}
+    {data.results && <Results results={data.results} />}
+    {data.gallery && (
+      <section aria-labelledby="gallery">
+        <div class="prose">
+          <h2 id="gallery">Gallery</h2>
+        </div>
+        <Gallery items={data.gallery} />
+      </section>
+    )}
+  </Fragment>
 </CaseStudyLayout>

@@ -3,6 +3,7 @@ import type { ImageMetadata } from "astro";
 import BaseLayout from "./BaseLayout.astro";
 import CardCover from "../components/ui/CardCover.astro";
 import ContactActions from "../components/ui/ContactActions.astro";
+import RepoLink from "../components/ui/RepoLink.astro";
 import SiteHeader from "../components/ui/SiteHeader.astro";
 import { getProfile } from "../lib/profile";
 
@@ -16,10 +17,20 @@ interface Props {
   cover?: ImageMetadata;
   coverDark?: ImageMetadata;
   coverAlt?: string;
+  repo?: string;
 }
 
-const { title, summary, backHref, facts, stack, cover, coverDark, coverAlt } =
-  Astro.props;
+const {
+  title,
+  summary,
+  backHref,
+  facts,
+  stack,
+  cover,
+  coverDark,
+  coverAlt,
+  repo,
+} = Astro.props;
 const profile = await getProfile();
 ---
 
@@ -43,12 +54,17 @@ const profile = await getProfile();
           </div>
         ))}
     </dl>
+    {repo && (
+      <div class="button-row">
+        <RepoLink href={repo} />
+      </div>
+    )}
     <ul class="stack" aria-label="Tools">
       {stack.map((item) => (
         <li>{item}</li>
       ))}
     </ul>
-    <div class="cover">
+    <div class="cover frame">
       <CardCover
         cover={cover}
         coverDark={coverDark}
@@ -56,6 +72,7 @@ const profile = await getProfile();
         sizes="(max-width: 960px) 100vw, 60rem"
         widths={[800, 1200, 1920]}
         linked
+        loading="eager"
       />
     </div>
     {cover && (
@@ -66,9 +83,12 @@ const profile = await getProfile();
     <article class="prose">
       <slot />
     </article>
+    <slot name="after" />
     <aside class="next" aria-labelledby="next-heading">
       <h2 id="next-heading">Want to talk about this work?</h2>
-      <ContactActions profile={profile} />
+      <ContactActions profile={profile}>
+        {repo && <RepoLink href={repo} />}
+      </ContactActions>
     </aside>
   </main>
 </BaseLayout>
@@ -126,13 +146,6 @@ const profile = await getProfile();
   }
   .cover {
     margin-block: var(--space-3);
-    border: 1px solid var(--color-line);
-    border-radius: calc(var(--radius) * 2);
-    overflow: hidden;
-  }
-  /* The frame already draws the edge, so drop the cover's own bottom border. */
-  .cover :global(.cover) {
-    border-block-end: 0;
   }
   .cover-hint {
     margin-block: calc(-1 * var(--space-2)) var(--space-3);

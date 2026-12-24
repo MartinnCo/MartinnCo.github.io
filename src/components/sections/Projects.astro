@@ -18,7 +18,7 @@ const actionsFor = (project: CollectionEntry<"projects">): CardAction[] => {
       ? [{ href: data.demoUrl, label: "Try it", external: true }]
       : []),
     ...(data.repo
-      ? [{ href: data.repo, label: "GitHub", external: true }]
+      ? [{ href: data.repo, label: "View on GitHub", external: true }]
       : []),
   ];
 };
@@ -31,7 +31,7 @@ const actionsFor = (project: CollectionEntry<"projects">): CardAction[] => {
       <WorkCard
         title={project.data.title}
         kind="Personal project"
-        status={project.data.status ?? "Done"}
+        status={project.data.status ?? "Completed"}
         summary={project.data.summary}
         meta={project.data.stage ?? project.data.context ?? project.data.period}
         stack={project.data.stack}

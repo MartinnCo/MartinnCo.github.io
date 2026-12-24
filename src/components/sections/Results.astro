@@ -1,0 +1,78 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  results: NonNullable<CollectionEntry<"projects">["data"]["results"]>;
+}
+
+const { results } = Astro.props;
+---
+
+<section class="results" aria-labelledby="results">
+  <div class="prose">
+    <h2 id="results">Results</h2>
+    <ul>
+      {results.points.map((point) => (
+        <li>{point}</li>
+      ))}
+    </ul>
+    <p>{results.statsTitle}</p>
+  </div>
+  <dl>
+    {results.stats.map((stat) => (
+      <div>
+        <dt>{stat.label}</dt>
+        <dd class="stat-value">{stat.value}</dd>
+      </div>
+    ))}
+  </dl>
+  <p class="note">{results.note}</p>
+</section>
+
+<style>
+  dl {
+    margin: 0;
+    padding-block: var(--space-3);
+    display: grid;
+    grid-template-columns: auto repeat(4, minmax(0, 1fr));
+    border-block: 1px solid var(--color-line);
+    background: var(--color-surface);
+  }
+  dl > div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: var(--space-1);
+    padding-inline: var(--space-2);
+  }
+  dl > div + div {
+    border-inline-start: 1px solid var(--color-line);
+  }
+  dt {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+  }
+  dd {
+    margin: 0;
+    font-size: 1.5rem;
+    white-space: nowrap;
+  }
+  .note {
+    margin: var(--space-2) 0 0;
+    color: var(--color-muted);
+  }
+  /* Phones: the revenue range gets its own row, the rest sit two by two. */
+  @media (max-width: 760px) {
+    dl {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: var(--space-3);
+    }
+    dl > div:first-child {
+      grid-column: 1 / -1;
+    }
+    dl > div + div:nth-child(even) {
+      border-inline-start: 0;
+    }
+  }
+</style>

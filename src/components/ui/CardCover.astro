@@ -11,6 +11,7 @@ interface Props {
   widths?: number[];
   /** Wrap each image in a link to its full-size file, opened in a new tab. */
   linked?: boolean;
+  loading?: "eager" | "lazy";
 }
 
 const {
@@ -20,6 +21,7 @@ const {
   sizes = "(max-width: 760px) 100vw, 50vw",
   widths = [480, 800, 1200],
   linked = false,
+  loading = "lazy",
 } = Astro.props;
 // Vectors scale on their own; a srcset would only copy the same SVG several times.
 const responsive = (image: ImageMetadata) =>
@@ -45,12 +47,11 @@ const images = cover
         rel="noopener"
         aria-label={`Open full-size image (opens in a new tab)${coverAlt ? `: ${coverAlt}` : ""}`}
       >
-        {/* Detail pages show the cover near the top, so it is the LCP image: no lazy load. */}
         <Image
           class="cover"
           src={image}
           alt={coverAlt ?? ""}
-          loading="eager"
+          loading={loading}
           {...responsive(image)}
         />
       </a>
@@ -73,11 +74,17 @@ const images = cover
     inline-size: 100%;
     block-size: auto;
     aspect-ratio: 16 / 10;
-    object-fit: cover;
+    object-fit: contain;
+    background: var(--color-surface);
     border-block-end: 1px solid var(--color-line);
   }
   .cover-link {
     display: block;
+  }
+  /* Framed on detail pages: keep the image's own ratio, the frame draws the edge. */
+  .cover-link .cover {
+    aspect-ratio: auto;
+    border: 0;
   }
   /* The frame around the cover clips overflow, so draw the focus ring inside. */
   .cover-link:focus-visible {

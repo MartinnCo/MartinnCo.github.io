@@ -28,7 +28,7 @@ const cells = stats.map((stat) => ({
           <span class="sr-only">{cell.display}</span>
           {/* The final value is in the HTML; the script only animates up to it. */}
           <span
-            class="value"
+            class="value stat-value"
             aria-hidden="true"
             data-count={cell.count}
             data-suffix={cell.suffix}
@@ -115,24 +115,11 @@ const cells = stats.map((stat) => ({
   }
   .value {
     display: block;
-    font-family: var(--font-mono);
     font-size: clamp(2.5rem, 4.6vw, 4.75rem);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-    color: var(--color-accent);
   }
   .is-text .value {
     font-size: clamp(1.75rem, 3.2vw, 3.25rem);
     white-space: nowrap;
-  }
-  @supports (background-clip: text) {
-    .value {
-      background: var(--gradient-accent);
-      background-clip: text;
-      color: transparent;
-    }
   }
   @media (max-width: 760px) {
     dl {
