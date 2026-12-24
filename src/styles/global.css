@@ -30,10 +30,10 @@
   --space-4: 2.5rem;
   --space-5: 4rem;
   --space-section: clamp(4rem, 9vw, 8rem);
-  --space-page: clamp(1.25rem, 4vw, 5rem);
+  --space-page: clamp(1rem, 3vw, 2.5rem);
   /* One content width and one left edge for every full-width block:
      padding-inline: var(--gutter). The % resolves against the block's width. */
-  --content: 83rem;
+  --content: 90rem;
   --gutter: max(var(--space-page), (100% - var(--content)) / 2);
 
   --radius: 0.375rem;
