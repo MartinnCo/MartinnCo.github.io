@@ -43,4 +43,4 @@ Form gọi thẳng REST API của EmailJS, không cần cài gói. Thiếu một
 Nút góc dưới phải gọi backend riêng (repo `portfolio-assistant`) và hiện các trích đoạn tìm được. Thiếu biến `PUBLIC_ASSISTANT_URL` thì nút không xuất hiện.
 
 - Chạy ở máy: bật backend với `ASSISTANT_DEV=1`, thêm `PUBLIC_ASSISTANT_URL=http://localhost:5000` vào `.env`.
-- Trên GitHub: Settings → Secrets and variables → Actions → **Variables**, thêm `PUBLIC_ASSISTANT_URL`, rồi chạy lại workflow.
+- Trên GitHub: Settings → Secrets and variables → Actions → **New repository secret**, thêm `PUBLIC_ASSISTANT_URL`, rồi chạy lại workflow.
