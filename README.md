@@ -37,3 +37,10 @@ Form gọi thẳng REST API của EmailJS, không cần cài gói. Thiếu một
 
 5. Trên GitHub: Settings → Secrets and variables → Actions → New repository secret, thêm ba biến cùng tên, rồi chạy lại workflow.
 6. Giới hạn nơi được gửi: trong dashboard EmailJS, mục **Domains**, thêm `https://martinnco.github.io`. Nếu gói miễn phí không mở mục này thì bỏ qua, site đã có honeypot và giới hạn tần suất gửi.
+
+## Portfolio assistant ("Ask about my work")
+
+Nút góc dưới phải gọi backend riêng (repo `portfolio-assistant`) và hiện các trích đoạn tìm được. Thiếu biến `PUBLIC_ASSISTANT_URL` thì nút không xuất hiện.
+
+- Chạy ở máy: bật backend với `ASSISTANT_DEV=1`, thêm `PUBLIC_ASSISTANT_URL=http://localhost:5000` vào `.env`.
+- Trên GitHub: Settings → Secrets and variables → Actions → **Variables**, thêm `PUBLIC_ASSISTANT_URL`, rồi chạy lại workflow.

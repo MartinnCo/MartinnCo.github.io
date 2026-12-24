@@ -1,0 +1,139 @@
+---
+import { getProfile } from "../../lib/profile";
+import "../../styles/assistant.css";
+import Logo from "./Logo.astro";
+
+interface Props {
+  endpoint: string;
+}
+
+const { endpoint } = Astro.props;
+const { email } = await getProfile();
+const TOPICS = [
+  {
+    label: "Experience",
+    question: "What did Huy do on the government lakehouse?",
+    icon: "M4 8h16v11H4zM9 8V5h6v3M4 13h16",
+  },
+  {
+    label: "Power BI",
+    question: "Has he used Power BI?",
+    icon: "M5 20v-7M12 20V4M19 20v-11",
+  },
+  {
+    label: "Certifications",
+    question: "What certifications does he hold?",
+    icon: "M12 14a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM9 13.5 8 21l4-2.5 4 2.5-1-7.5",
+  },
+  {
+    label: "Contact",
+    question: "How can I contact him?",
+    icon: "M4 6h16v12H4zM4 7l8 6 8-6",
+  },
+];
+---
+
+<dialog
+  id="assistant"
+  class="assistant"
+  aria-modal="true"
+  aria-labelledby="assistant-title"
+  data-endpoint={endpoint}
+>
+  <header data-drag>
+    <Logo variant="monogram" size={36} />
+    <div>
+      <h2 id="assistant-title">Ask about my work</h2>
+      <p>Answers come from this site</p>
+    </div>
+    <button type="button" class="icon-button" aria-label="Close" data-close>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="m6 6 12 12M18 6 6 18"></path>
+      </svg>
+    </button>
+  </header>
+
+  <div class="log" tabindex="-1" data-log>
+    <div class="welcome" data-welcome>
+      <h3>Hi! What would you like to know?</h3>
+      <div class="topics">
+        {TOPICS.map(({ label, question, icon }) => (
+          <button type="button" data-ask={question}>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d={icon} />
+            </svg>
+            <strong>{label}</strong>
+            <span>{question}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+  <p class="sr-only" aria-live="polite" data-announce></p>
+
+  <form>
+    <label class="sr-only" for="assistant-q">
+      Your question
+    </label>
+    <input
+      id="assistant-q"
+      name="question"
+      placeholder="Ask a question in English…"
+      required
+      maxlength="300"
+      autocomplete="off"
+      enterkeyhint="send"
+    />
+    <button class="icon-button send" aria-label="Send">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 19V5M6 11l6-6 6 6"></path>
+      </svg>
+    </button>
+  </form>
+  <p class="note">
+    <span>Questions are not stored.</span>
+    <span data-length hidden></span>
+  </p>
+
+  <template data-template="card">
+    <details class="card">
+      <summary>
+        <span class="kind" data-kind></span>
+        <span class="title" data-title></span>
+        <span class="peek" data-peek></span>
+      </summary>
+      <p data-excerpt></p>
+      <a data-link data-close>
+        Read more →
+      </a>
+    </details>
+  </template>
+  <template data-template="loading">
+    <div class="skeleton" aria-hidden="true">
+      <i></i>
+      <i></i>
+      <i></i>
+    </div>
+    <div class="skeleton" aria-hidden="true">
+      <i></i>
+      <i></i>
+      <i></i>
+    </div>
+  </template>
+  <template data-template="offline">
+    <p class="message">
+      The assistant is offline right now. You can email me at{" "}
+      <a href={`mailto:${email}`}>{email}</a>.
+    </p>
+  </template>
+  <template data-template="limited">
+    <p class="message">
+      That is a lot of questions in a short time. Wait a minute, then ask again.
+    </p>
+  </template>
+  <template data-template="email">
+    <a class="button" href="/#contact" data-close>
+      Email me
+    </a>
+  </template>
+</dialog>

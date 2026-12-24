@@ -6,6 +6,7 @@ import "@fontsource/ibm-plex-sans/latin-600.css";
 import "@fontsource-variable/jetbrains-mono/wght.css";
 import displayFont from "@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url";
 import "../styles/global.css";
+import Assistant from "../components/ui/Assistant.astro";
 import FloatingMenu from "../components/ui/FloatingMenu.astro";
 import SiteFooter from "../components/ui/SiteFooter.astro";
 
@@ -70,6 +71,7 @@ const ogImage = new URL("/og.png", Astro.site);
     <FloatingMenu />
     <slot />
     <SiteFooter />
+    <Assistant />
     <script>
       import { revealOnScroll } from "../lib/reveal";
       revealOnScroll();

@@ -1,0 +1,14 @@
+---
+import AssistantLauncher from "./AssistantLauncher.astro";
+import AssistantPanel from "./AssistantPanel.astro";
+
+// Left empty, the assistant is not rendered at all; see README.
+const server = import.meta.env.PUBLIC_ASSISTANT_URL?.replace(/\/+$/, "");
+---
+
+{server && (
+  <>
+    <AssistantLauncher />
+    <AssistantPanel endpoint={`${server}/api/ask`} />
+  </>
+)}
