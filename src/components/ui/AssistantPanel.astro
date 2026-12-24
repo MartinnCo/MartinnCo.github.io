@@ -126,6 +126,18 @@ const TOPICS = [
       <a href={`mailto:${email}`}>{email}</a>.
     </p>
   </template>
+  <template data-template="unreachable">
+    <p class="message">
+      I couldn't reach the assistant from your connection. Try again, or email
+      me at <a href={`mailto:${email}`}>{email}</a>.
+    </p>
+  </template>
+  <template data-template="slow">
+    <p class="message">
+      This is taking longer than usual. Try again in a moment, or email me at{" "}
+      <a href={`mailto:${email}`}>{email}</a>.
+    </p>
+  </template>
   <template data-template="limited">
     <p class="message">
       That is a lot of questions in a short time. Wait a minute, then ask again.

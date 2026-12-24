@@ -32,6 +32,8 @@ import Logo from "./Logo.astro";
       if (!started) startAssistant(dialog);
       started = true;
       if (dialog.open) return;
+      // Safari does not focus a tapped button, so closing could not return here.
+      launcher.focus();
       dialog.showModal();
       // On touch screens this would open the keyboard over the suggestions.
       if (matchMedia("(pointer: fine)").matches)

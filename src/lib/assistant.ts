@@ -7,6 +7,7 @@ interface Answer {
   matches: string[];
   url: string;
 }
+type Failure = "offline" | "unreachable" | "slow" | "limited";
 interface Reply {
   answers: Answer[];
   suggestions: string[];
@@ -14,6 +15,8 @@ interface Reply {
 }
 
 const TIMEOUT_MS = 20_000;
+const RETRY_DELAY_MS = 800;
+const CLOSE_LIMIT_MS = 500;
 const FOLLOW_UPS = 3;
 const COUNT_FROM = 250;
 const DRAG_TO_CLOSE_PX = 120;
@@ -40,6 +43,34 @@ function highlight(text: string, words: string[]) {
     mark.textContent = part;
     return mark;
   });
+}
+
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** Safari versions differ in the name they give a timeout. */
+const isTimeout = (error: unknown) =>
+  error instanceof DOMException &&
+  ["TimeoutError", "AbortError"].includes(error.name);
+
+/** Sends once more after a dropped connection or a server error, not after a timeout. */
+async function post(
+  url: string,
+  question: string,
+  retry = true,
+): Promise<Response> {
+  try {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ q: question }),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    if (response.status < 500 || !retry) return response;
+  } catch (error) {
+    if (isTimeout(error) || !retry) throw error;
+  }
+  await wait(RETRY_DELAY_MS);
+  return post(url, question, false);
 }
 
 function element(tag: "div" | "p", className: string, text = "") {
@@ -116,7 +147,7 @@ export function startAssistant(dialog: HTMLDialogElement) {
     if (reply.fallback) answer.append(template("email"));
   }
 
-  function fail(answer: HTMLElement, name: "offline" | "limited") {
+  function fail(answer: HTMLElement, name: Failure) {
     answer.replaceChildren(template(name));
     announce.textContent = answer.textContent;
   }
@@ -139,12 +170,10 @@ export function startAssistant(dialog: HTMLDialogElement) {
     toBubble();
 
     try {
-      const response = await fetch(dialog.dataset.endpoint!, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ q: question }),
-        signal: AbortSignal.timeout(TIMEOUT_MS),
-      });
+      const response = await post(dialog.dataset.endpoint!, question).catch(
+        (error) => fail(answer, isTimeout(error) ? "slow" : "unreachable"),
+      );
+      if (!response) return;
       if (response.status === 429) return fail(answer, "limited");
       if (!response.ok) throw new Error(String(response.status));
       show(answer, await response.json());
@@ -166,6 +195,20 @@ export function startAssistant(dialog: HTMLDialogElement) {
     count.textContent = `${input.value.length}/${input.maxLength}`;
   }
 
+  /** Slides out first: once [open] is gone, the panel has no layout to animate. */
+  async function close() {
+    if (dialog.classList.contains("closing")) return;
+    dialog.classList.add("closing");
+    const slide = dialog.getAnimations().map(({ finished }) => finished);
+    await Promise.race([Promise.allSettled(slide), wait(CLOSE_LIMIT_MS)]);
+    dialog.close();
+    dialog.classList.remove("closing");
+  }
+
+  dialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    void close();
+  });
   input.addEventListener("input", updateCount);
   form.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -174,7 +217,7 @@ export function startAssistant(dialog: HTMLDialogElement) {
   dialog.addEventListener("click", (event) => {
     const target = event.target as Element;
     // A click on the dialog element itself is a click on the backdrop.
-    if (target === dialog || target.closest("[data-close]")) dialog.close();
+    if (target === dialog || target.closest("[data-close]")) void close();
     const button = target.closest<HTMLElement>("[data-ask]");
     if (!button) return;
     // The button is about to be removed, so focus moves first.
@@ -201,7 +244,7 @@ export function startAssistant(dialog: HTMLDialogElement) {
     const drag = event.type === "pointerup" ? event.clientY - startY : 0;
     startY = undefined;
     dialog.style.transition = "";
-    if (drag > DRAG_TO_CLOSE_PX) dialog.close();
+    if (drag > DRAG_TO_CLOSE_PX) void close();
     dialog.style.removeProperty("--drag");
   };
   handle.addEventListener("pointerup", release);
