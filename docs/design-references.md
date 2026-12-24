@@ -8,7 +8,7 @@ Các trang dưới đây chỉ để **học ý tưởng**, không sao chép. H�
 
 ## ✅ Điều chỉnh đã chốt (21/12/2026): ưu tiên hơn mọi mục bên dưới
 
-1. **Bố cục giữ hai mục riêng:** Experience (3 thẻ, mỗi thẻ có trang `/experience/<slug>`; trước đây gọi là Case studies) và Projects (thẻ; chỉ dự án forecast có trang chi tiết; GeoLakehouse và Risk Lab link sang GitHub). Không gộp thành một lưới 01–06. Ý tưởng thẻ ở mục 4 (ảnh 16:10, số thứ tự, nhãn trạng thái, tối đa 2 nút) áp dụng cho cả hai mục.
+1. **Bố cục giữ hai mục riêng:** Experience (3 thẻ, mỗi thẻ có trang `/experience/<slug>`; trước đây gọi là Case studies) và Projects (thẻ; dự án đã xong có trang chi tiết `/projects/<slug>`, kể cả Portfolio Risk Lab; dự án đang làm như GeoLakehouse link sang GitHub). Không gộp thành một lưới 01–06. Ý tưởng thẻ ở mục 4 (ảnh 16:10, số thứ tự, nhãn trạng thái, tối đa 2 nút) áp dụng cho cả hai mục.
 2. **Ảnh minh họa chỉ dùng sơ đồ tự vẽ (SVG):** sơ đồ kiến trúc hoặc pipeline. Không dùng mockup dashboard dữ liệu giả cho SDI/Minth, không dùng biểu đồ so sánh mô hình cho forecast. Chưa có sơ đồ thì để ô giữ chỗ `TODO: ảnh`.
 3. **Chat kiểu Toukoum (mục 1): làm sau** khi site 5 mục đã chạy và publish. Không đưa vào kế hoạch trang chủ lần này.
 4. **Learning gộp vào About** (không làm mục riêng). Azure ghi là "Self-study project", không nêu nguồn video.
@@ -173,10 +173,10 @@ Mục **Learning** (không làm thẻ lớn, chỉ một dòng mỗi mục, khô
 
 ### Đang làm: thẻ "In progress", bổ sung sau
 
-| Project            | Ghi chú                                                                 | Try it sau này                  |
-| ------------------ | ----------------------------------------------------------------------- | ------------------------------- |
-| Hanoi GeoLakehouse | Dự báo đô thị hóa Hà Nội: PostGIS, Iceberg, DuckDB/Sedona, H3, LightGBM | Bản đồ tương tác, khi xong      |
-| Portfolio Risk Lab | Monte Carlo VaR/CVaR danh mục cổ phiếu, backtest VaR                    | Công cụ chạy mô phỏng, khi xong |
+| Project            | Ghi chú                                                                 | Try it sau này                          |
+| ------------------ | ----------------------------------------------------------------------- | --------------------------------------- |
+| Hanoi GeoLakehouse | Dự báo đô thị hóa Hà Nội: PostGIS, Iceberg, DuckDB/Sedona, H3, LightGBM | Bản đồ tương tác, khi xong              |
+| Portfolio Risk Lab | Monte Carlo VaR/CVaR danh mục cổ phiếu, backtest VaR                    | Đã xong: trang chi tiết có link báo cáo |
 
 ### Quy tắc về ảnh và demo
 
