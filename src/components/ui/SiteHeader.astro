@@ -28,14 +28,6 @@ const { name } = Astro.props;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-3);
-    transition:
-      opacity 200ms,
-      translate 200ms;
-  }
-  /* Scrolled down, the floating menu button replaces the header. */
-  :global([data-scrolled]) .site-header:not(:focus-within) {
-    opacity: 0;
-    translate: 0 -1rem;
   }
   /* The logo file has its own padding; pull it back to the page edge. */
   .brand :global(img) {
@@ -53,12 +45,9 @@ const { name } = Astro.props;
     align-items: center;
     gap: var(--space-3);
   }
-  /* Phones: the floating menu holds the links and the switch. Without JS the links stay. */
+  /* Phones: the section menu holds the links. Without JS they stay here. */
   @media (max-width: 760px) {
-    .site-header {
-      min-block-size: 3rem;
-    }
-    :global(.js) .top {
+    :global(.js:has(.pill)) .top :global(.menu) {
       display: none;
     }
   }

@@ -3,6 +3,7 @@ import { getCollection, render } from "astro:content";
 import Results from "../../components/sections/Results.astro";
 import Gallery from "../../components/ui/Gallery.astro";
 import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
+import { toSections } from "../../lib/nav";
 import { hasDetailPage } from "../../lib/projects";
 
 export async function getStaticPaths() {
@@ -15,7 +16,12 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { data } = entry;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
+const sections = [
+  ...toSections(headings),
+  ...(data.results ? [{ id: "results", label: "Results" }] : []),
+  ...(data.gallery ? [{ id: "gallery", label: "Gallery" }] : []),
+];
 ---
 
 <CaseStudyLayout
@@ -32,6 +38,7 @@ const { Content } = await render(entry);
   coverDark={data.coverDark}
   coverAlt={data.coverAlt}
   repo={data.repo}
+  sections={sections}
 >
   <Content />
   <Fragment slot="after">

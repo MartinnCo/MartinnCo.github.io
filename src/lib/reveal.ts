@@ -1,50 +1,38 @@
-/** Fades content in the first time it scrolls into view. */
+/** Fades content in every time it scrolls into view, from above or below. */
 const TARGETS = [
-  ".section > :not(.grid, .cards, .columns)",
-  ".section > :is(.grid, .cards, .columns) > *",
+  ".section > :not(.grid, .cards, .columns, dl)",
+  ".section > :is(.grid, .cards, .columns, dl) > *",
   ".case > article > *",
   ".case > section > :not(.gallery)",
   ".case .gallery > *",
   ".case > aside",
 ].join(",");
 const STAGGER_MS = 70;
+const VISIBLE_SHARE = 0.15;
 
 export function revealOnScroll() {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const observer = new IntersectionObserver(
     (entries) => {
-      // Jumped past (End key, anchor link): show without animating.
-      document.querySelectorAll(".reveal-wait").forEach((el) => {
-        if (el.getBoundingClientRect().bottom > 0) return;
-        observer.unobserve(el);
-        el.classList.remove("reveal-wait");
-      });
-      entries
-        .filter((entry) => entry.isIntersecting)
-        .forEach(({ target }, i) => {
-          observer.unobserve(target);
-          const el = target as HTMLElement;
-          el.style.animationDelay = `${i * STAGGER_MS}ms`;
-          el.classList.replace("reveal-wait", "reveal-in");
-          el.addEventListener(
-            "animationend",
-            () => {
-              el.classList.remove("reveal-in");
-              el.style.animationDelay = "";
-            },
-            { once: true },
-          );
-        });
+      let order = 0;
+      for (const entry of entries) {
+        const el = entry.target as HTMLElement;
+        // Hidden only once fully off screen, so nothing disappears in sight.
+        if (!entry.isIntersecting) {
+          el.classList.remove("reveal-in");
+          el.classList.add("reveal-wait");
+          continue;
+        }
+        // For anything taller than the screen, a share of the screen is enough.
+        const height = Math.min(entry.boundingClientRect.height, innerHeight);
+        if (entry.intersectionRect.height < VISIBLE_SHARE * height) continue;
+        if (!el.classList.contains("reveal-wait")) continue;
+        el.style.setProperty("--reveal-delay", `${order++ * STAGGER_MS}ms`);
+        el.classList.replace("reveal-wait", "reveal-in");
+      }
     },
-    { rootMargin: "0px 0px -8% 0px" },
+    { threshold: [0, 0.05, VISIBLE_SHARE] },
   );
-
-  // Only what is still below the fold is hidden, so nothing on screen flickers
-  // and the page stays readable if this script never runs.
-  document.querySelectorAll<HTMLElement>(TARGETS).forEach((el) => {
-    if (el.getBoundingClientRect().top < innerHeight) return;
-    el.classList.add("reveal-wait");
-    observer.observe(el);
-  });
+  document.querySelectorAll(TARGETS).forEach((el) => observer.observe(el));
 }

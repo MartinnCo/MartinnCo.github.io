@@ -6,20 +6,23 @@ import Contact from "../components/sections/Contact.astro";
 import Experience from "../components/sections/Experience.astro";
 import Hero from "../components/sections/Hero.astro";
 import Projects from "../components/sections/Projects.astro";
-import StatsStrip from "../components/sections/StatsStrip.astro";
+import { SECTIONS } from "../lib/nav";
 import { getProfile } from "../lib/profile";
 
 const profile = await getProfile();
 ---
 
-<BaseLayout title={profile.name} description={profile.intro}>
+<BaseLayout
+  title={profile.name}
+  description={profile.intro}
+  sections={SECTIONS}
+>
   <Hero profile={profile} />
   <main id="main">
-    <StatsStrip stats={profile.stats} />
+    <About about={profile.about} stats={profile.stats} />
     <Experience />
     <Projects />
     <Certifications />
-    <About about={profile.about} />
     <Contact profile={profile} />
   </main>
 </BaseLayout>

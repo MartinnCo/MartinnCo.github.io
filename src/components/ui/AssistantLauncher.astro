@@ -18,11 +18,9 @@ import Logo from "./Logo.astro";
 </button>
 
 <script>
-  const PHONE = matchMedia("(max-width: 760px)");
   const SEEN_KEY = "assistant-seen";
   const launcher = document.querySelector<HTMLElement>("[data-assistant-open]");
   const dialog = document.querySelector<HTMLDialogElement>("#assistant");
-  const footer = document.querySelector<HTMLElement>(".footer");
 
   if (launcher && dialog) {
     let started = false;
@@ -39,23 +37,6 @@ import Logo from "./Logo.astro";
       if (matchMedia("(pointer: fine)").matches)
         dialog.querySelector("input")?.focus();
     });
-
-    // Rises with the footer. On phones only its last line reaches the button.
-    const lift = () => {
-      const covered = PHONE.matches ? footer?.lastElementChild : footer;
-      const top = covered?.getBoundingClientRect().top ?? innerHeight;
-      const visible = Math.max(0, innerHeight - top);
-      launcher.style.setProperty("--lift", `${-visible}px`);
-    };
-    if (footer)
-      new IntersectionObserver(([entry]) => {
-        const toggle = entry.isIntersecting
-          ? addEventListener
-          : removeEventListener;
-        toggle("scroll", lift);
-        toggle("resize", lift);
-        lift();
-      }).observe(footer);
 
     try {
       if (!localStorage.getItem(SEEN_KEY)) {
@@ -87,8 +68,9 @@ import Logo from "./Logo.astro";
     font-size: 0.9375rem;
     font-weight: 560;
     cursor: pointer;
-    translate: 0 var(--lift, 0);
-    transition: box-shadow var(--duration);
+    transition:
+      translate 250ms,
+      color var(--duration);
   }
   /* Gradient outline: the mask keeps only the 1.5px ring, so the glass shows inside. */
   .launcher::before {
@@ -106,9 +88,7 @@ import Logo from "./Logo.astro";
     display: flex;
   }
   .launcher:hover {
-    box-shadow:
-      0 0 0 3px var(--color-glow),
-      0 0.5rem 1.5rem #00000029;
+    color: var(--color-accent);
   }
   .monogram {
     display: flex;
@@ -127,6 +107,10 @@ import Logo from "./Logo.astro";
       justify-content: center;
       inline-size: 3.25rem;
       padding: 0;
+    }
+    /* Above the section pill, which shows at the same moment. */
+    :global([data-scrolled]:has(.pill)) .launcher {
+      translate: 0 -3.5rem;
     }
     .monogram {
       display: none;

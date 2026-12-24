@@ -5,6 +5,7 @@ import CardCover from "../components/ui/CardCover.astro";
 import ContactActions from "../components/ui/ContactActions.astro";
 import RepoLink from "../components/ui/RepoLink.astro";
 import SiteHeader from "../components/ui/SiteHeader.astro";
+import type { PageSection } from "../lib/nav";
 import { getProfile } from "../lib/profile";
 
 interface Props {
@@ -18,6 +19,7 @@ interface Props {
   coverDark?: ImageMetadata;
   coverAlt?: string;
   repo?: string;
+  sections: PageSection[];
 }
 
 const {
@@ -30,11 +32,16 @@ const {
   coverDark,
   coverAlt,
   repo,
+  sections,
 } = Astro.props;
 const profile = await getProfile();
 ---
 
-<BaseLayout title={`${title} · ${profile.name}`} description={summary}>
+<BaseLayout
+  title={`${title} · ${profile.name}`}
+  description={summary}
+  sections={sections}
+>
   <header class="page-header">
     <SiteHeader name={profile.name} />
   </header>
@@ -99,7 +106,7 @@ const profile = await getProfile();
   }
   /* Images use the full width; .prose keeps its own line length. */
   .case {
-    padding: var(--space-5) var(--gutter) 0;
+    padding: var(--space-5) var(--gutter-end) 0 var(--gutter);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-3);

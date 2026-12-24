@@ -20,8 +20,7 @@
 </button>
 
 <script>
-  // The header and the floating menu each have a switch; they stay in step.
-  const buttons = document.querySelectorAll<HTMLButtonElement>(
+  const button = document.querySelector<HTMLButtonElement>(
     "[data-theme-toggle]",
   );
   const root = document.documentElement;
@@ -30,13 +29,10 @@
       (matchMedia("(prefers-color-scheme: dark)").matches
         ? "dark"
         : "light")) === "dark";
-  const sync = () =>
-    buttons.forEach((button) =>
-      button.setAttribute("aria-checked", String(isDark())),
-    );
+  const sync = () => button?.setAttribute("aria-checked", String(isDark()));
 
   sync();
-  buttons.forEach((button) => {
+  if (button) {
     button.hidden = false;
     button.addEventListener("click", () => {
       const next = isDark() ? "light" : "dark";
@@ -48,7 +44,7 @@
       }
       sync();
     });
-  });
+  }
 </script>
 
 <style>

@@ -1,30 +1,23 @@
 ---
 interface Props {
   id: string;
-  lead: string;
-  rest?: string;
+  title: string;
 }
 
-const { id, lead, rest } = Astro.props;
+const { id, title } = Astro.props;
 ---
 
 <h2 id={id} class="section-heading">
-  <span>{lead}</span>
-  {rest && <span class="rest">{rest}</span>}
+  {title}
 </h2>
 
 <style>
   .section-heading {
-    margin: 0 0 var(--space-5);
-    /* Anchor jumps stop below the floating menu button. */
-    scroll-margin-block-start: 5rem;
-    display: grid;
-    font-size: clamp(2.75rem, 7vw, 6.5rem);
+    margin: 0 0 var(--space-4);
+    scroll-margin-block-start: var(--space-4);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
     font-weight: 700;
-    letter-spacing: -0.04em;
-    line-height: 0.95;
-  }
-  .rest {
-    color: var(--color-muted);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
   }
 </style>

@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import BrandIcon from "../ui/BrandIcon.astro";
 import SectionHeading from "../ui/SectionHeading.astro";
+import { BRAND_TILES } from "../../lib/icons";
 
 const certifications = (await getCollection("certifications")).sort(
   (a, b) => a.data.order - b.data.order,
@@ -9,11 +10,18 @@ const certifications = (await getCollection("certifications")).sort(
 ---
 
 <section class="section" aria-labelledby="certifications">
-  <SectionHeading id="certifications" lead="Certifications." />
+  <SectionHeading id="certifications" title="Certifications." />
   <ul class="cards">
     {certifications.map(({ data }) => (
       <li class="card">
-        <span class="tile" aria-hidden="true">
+        <span
+          class="tile"
+          aria-hidden="true"
+          style={{
+            color: BRAND_TILES[data.issuer]?.color,
+            background: BRAND_TILES[data.issuer]?.tile,
+          }}
+        >
           {data.icon ? <BrandIcon name={data.icon} /> : data.mark}
         </span>
         <div>

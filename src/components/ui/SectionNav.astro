@@ -1,0 +1,258 @@
+---
+import type { PageSection } from "../../lib/nav";
+
+interface Props {
+  sections: PageSection[];
+}
+
+const { sections } = Astro.props;
+---
+
+<nav class="rail" aria-label="Sections">
+  {sections.map(({ id, label }) => (
+    <a href={`#${id}`} data-section={id}>
+      <span>{label}</span>
+      <i></i>
+    </a>
+  ))}
+</nav>
+
+<button type="button" class="pill" popovertarget="section-sheet">
+  <span class="dots" aria-hidden="true">
+    {sections.map(({ id }) => (
+      <i data-section={id}></i>
+    ))}
+  </span>
+  <span class="sr-only">Sections, now at</span>
+  <span data-current>{sections[0].label}</span>
+  <span aria-hidden="true">▴</span>
+</button>
+<div class="sheet" id="section-sheet" popover>
+  <nav aria-label="Sections">
+    {sections.map(({ id, label }) => (
+      <a href={`#${id}`} data-section={id}>
+        <i></i>
+        <span>{label}</span>
+      </a>
+    ))}
+  </nav>
+</div>
+
+<script>
+  /** Share of the page's opening block that is scrolled away before the menu shows. */
+  const PAST_INTRO = 0.6;
+  /** A heading above this share of the screen counts as reached. */
+  const READING_LINE = 0.2;
+  const root = document.documentElement;
+  const sheet = document.querySelector<HTMLElement>("#section-sheet");
+  const current = document.querySelector<HTMLElement>("[data-current]");
+  const intro = document.querySelector<HTMLElement>(".hero, .page-header");
+  const marks = [...document.querySelectorAll<HTMLElement>("[data-section]")];
+  const headings = [...document.querySelectorAll(".rail a")].map((link) =>
+    document.getElementById((link as HTMLElement).dataset.section!),
+  );
+
+  if (sheet && current && intro) {
+    const sync = () => {
+      root.toggleAttribute(
+        "data-scrolled",
+        scrollY > intro.offsetHeight * PAST_INTRO,
+      );
+      // The last section can be too short to ever reach the line.
+      const atEnd = scrollY + innerHeight >= root.scrollHeight - 2;
+      const line = atEnd ? innerHeight : innerHeight * READING_LINE;
+      const passed = headings.filter(
+        (heading) => heading && heading.getBoundingClientRect().top < line,
+      );
+      const active = (passed.at(-1) ?? headings[0])?.id;
+      for (const mark of marks) {
+        if (mark.dataset.section === active)
+          mark.setAttribute("aria-current", "true");
+        else mark.removeAttribute("aria-current");
+      }
+      current.textContent =
+        document.querySelector(".rail [aria-current] span")?.textContent ?? "";
+    };
+    sync();
+    addEventListener("scroll", sync, { passive: true });
+    addEventListener("resize", sync);
+    sheet.addEventListener("click", () => sheet.hidePopover());
+  }
+</script>
+
+<style>
+  .rail,
+  .pill {
+    position: fixed;
+    z-index: 9;
+    display: none;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity 250ms,
+      visibility 250ms,
+      translate 250ms;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+  }
+  :global([data-scrolled]) :is(.rail, .pill) {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    color: var(--color-muted);
+    text-decoration: none;
+  }
+  a:is(:hover, [aria-current]) {
+    color: var(--color-ink);
+  }
+  a i {
+    position: relative;
+    flex: none;
+    inline-size: 0.8125rem;
+    block-size: 0.8125rem;
+    border: 1.5px solid var(--color-muted);
+    border-radius: 50%;
+    background: var(--color-bg);
+    transition:
+      background-color 200ms,
+      border-color 200ms,
+      box-shadow 200ms;
+  }
+  a:hover i {
+    border-color: var(--color-accent);
+  }
+  a[aria-current] i {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    box-shadow: 0 0 0 0.25rem var(--color-glow);
+  }
+
+  /* Desktop: dots on a line, inside the wider right gutter. */
+  .rail {
+    inset-block-start: 50%;
+    inset-inline-end: 1rem;
+    translate: 0 -50%;
+  }
+  .rail::before,
+  .sheet nav::before {
+    content: "";
+    position: absolute;
+    inset-block: 1.375rem;
+    inline-size: 1px;
+    background: var(--color-line);
+  }
+  .rail::before {
+    inset-inline-end: 0.625rem;
+  }
+  .rail a {
+    justify-content: flex-end;
+    gap: 0.625rem;
+    min-inline-size: 2.75rem;
+    padding-inline-end: 0.25rem;
+    line-height: 1.2;
+    text-align: end;
+  }
+  .rail span {
+    max-inline-size: 7rem;
+    opacity: 0;
+    transition: opacity 200ms;
+  }
+  .rail:is(:hover, :focus-within) span,
+  .rail [aria-current] span {
+    opacity: 1;
+  }
+
+  /* Phones and tablets: a pill that opens a sheet. */
+  .pill {
+    inset-block-end: max(var(--space-2), env(safe-area-inset-bottom));
+    inset-inline-start: 50%;
+    translate: -50% 1rem;
+    align-items: center;
+    gap: 0.625rem;
+    block-size: 2.75rem;
+    padding-inline: var(--space-2);
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-bg) 86%, transparent);
+    backdrop-filter: blur(14px);
+    color: var(--color-ink);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  :global([data-scrolled]) .pill {
+    translate: -50% 0;
+  }
+  .dots {
+    display: flex;
+    gap: 0.25rem;
+  }
+  .dots i {
+    inline-size: 0.375rem;
+    block-size: 0.375rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-muted) 50%, transparent);
+    transition: inline-size 200ms;
+  }
+  .dots [aria-current] {
+    inline-size: 1rem;
+    background: var(--color-accent);
+  }
+  .sheet {
+    inset: auto 0 0;
+    inline-size: 100%;
+    max-inline-size: none;
+    max-block-size: 85dvh;
+    margin: 0;
+    padding: var(--space-3) var(--space-3)
+      max(var(--space-3), env(safe-area-inset-bottom));
+    border: 0;
+    border-block-start: 1px solid var(--color-line);
+    border-radius: 1rem 1rem 0 0;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    box-shadow: 0 -1rem 2.5rem #00000040;
+    transition: translate 250ms ease-out;
+  }
+  .sheet::backdrop {
+    background: #0b0a0f66;
+  }
+  @starting-style {
+    .sheet:popover-open {
+      translate: 0 100%;
+    }
+  }
+  .sheet::before {
+    content: "";
+    display: block;
+    inline-size: 2.5rem;
+    block-size: 0.25rem;
+    margin: calc(-1 * var(--space-1)) auto var(--space-2);
+    border-radius: 0.125rem;
+    background: var(--color-muted);
+  }
+  .sheet nav {
+    position: relative;
+  }
+  .sheet nav::before {
+    inset-inline-start: 0.375rem;
+  }
+  .sheet a {
+    gap: var(--space-2);
+  }
+
+  @media (min-width: 1100px) {
+    :global(.js) .rail {
+      display: block;
+    }
+  }
+  @media (max-width: 1099px) {
+    :global(.js) .pill {
+      display: flex;
+    }
+  }
+</style>

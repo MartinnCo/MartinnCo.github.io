@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
+import { toSections } from "../../lib/nav";
 
 export async function getStaticPaths() {
   const experience = await getCollection("experience");
@@ -12,7 +13,7 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { data } = entry;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
 ---
 
 <CaseStudyLayout
@@ -28,6 +29,7 @@ const { Content } = await render(entry);
   cover={data.cover}
   coverDark={data.coverDark}
   coverAlt={data.coverAlt}
+  sections={toSections(headings)}
 >
   <Content />
 </CaseStudyLayout>

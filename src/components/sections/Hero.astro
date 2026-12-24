@@ -1,6 +1,7 @@
 ---
 import type { Profile } from "../../lib/profile";
 import ContactActions from "../ui/ContactActions.astro";
+import Globe from "../ui/Globe.astro";
 import RotatingRole from "../ui/RotatingRole.astro";
 import SiteHeader from "../ui/SiteHeader.astro";
 
@@ -14,11 +15,14 @@ const { profile } = Astro.props;
 <header class="hero">
   <SiteHeader name={profile.name} />
 
-  <div class="intro">
-    <RotatingRole roles={profile.roles} />
-    <h1 class="title">{profile.headline}</h1>
-    <p class="context">{profile.intro}</p>
-    <ContactActions profile={profile} />
+  <div class="columns">
+    <div class="intro">
+      <RotatingRole roles={profile.roles} />
+      <h1 class="title">{profile.headline}</h1>
+      <p class="context">{profile.intro}</p>
+      <ContactActions profile={profile} />
+    </div>
+    <Globe />
   </div>
 </header>
 
@@ -43,15 +47,19 @@ const { profile } = Astro.props;
     background: radial-gradient(closest-side, var(--color-glow), transparent);
     pointer-events: none;
   }
+  .columns {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: var(--space-3);
+  }
   .intro {
     display: grid;
     gap: var(--space-3);
   }
   .title {
     margin: 0;
-    /* Two lines on desktop: wide enough for half the headline at this size. */
-    max-inline-size: 18em;
-    font-size: clamp(2.4rem, 4.2vw, 4.25rem);
+    font-size: clamp(2.125rem, 4.4vw, 4rem);
     font-weight: 600;
     letter-spacing: -0.025em;
     line-height: 1.04;
@@ -70,7 +78,10 @@ const { profile } = Astro.props;
   }
   @media (max-width: 760px) {
     .hero {
-      gap: var(--space-4);
+      gap: var(--space-2);
+    }
+    .columns {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

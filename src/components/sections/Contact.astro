@@ -12,11 +12,12 @@ const { profile } = Astro.props;
 ---
 
 <section class="section" aria-labelledby="contact">
-  <SectionHeading id="contact" lead="Get in" rest="touch." />
+  <SectionHeading id="contact" title="Get in touch." />
   <div class="columns">
     <div class="card">
-      <h3>Contact</h3>
+      <h3>{profile.contactTitle}</h3>
       <p>{profile.contactLine}</p>
+      <p class="label">EMAIL</p>
       <div class="email-row">
         <a class="email" href={`mailto:${profile.email}`}>
           {profile.email}
@@ -59,21 +60,21 @@ const { profile } = Astro.props;
 <style>
   .columns {
     display: grid;
-    grid-template-columns: 2fr 3fr;
-    gap: var(--space-4);
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: var(--space-2);
   }
   .card {
     display: grid;
     align-content: start;
-    gap: var(--space-3);
-    padding: var(--space-4);
+    gap: var(--space-2);
+    padding: var(--space-3);
     border: 1px solid var(--color-line);
     border-radius: calc(var(--radius) * 2);
     background: var(--color-surface);
   }
   h3 {
     margin: 0;
-    font-size: clamp(1.375rem, 2vw, 1.75rem);
+    font-size: 1.25rem;
     font-weight: 650;
     line-height: 1.2;
   }
@@ -81,6 +82,11 @@ const { profile } = Astro.props;
     margin: 0;
     max-inline-size: 48ch;
     color: var(--color-muted);
+  }
+  .label {
+    margin-block: var(--space-2) calc(-1 * var(--space-1));
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
   }
   .email-row {
     display: flex;
@@ -111,7 +117,6 @@ const { profile } = Astro.props;
   @media (max-width: 900px) {
     .columns {
       grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-3);
     }
   }
   @media (max-width: 760px) {
