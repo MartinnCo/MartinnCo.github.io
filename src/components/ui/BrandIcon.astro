@@ -1,0 +1,27 @@
+---
+import { BRAND_ICONS, type BrandIconName } from "../../lib/icons";
+
+interface Props {
+  name: BrandIconName;
+}
+
+const { name } = Astro.props;
+---
+
+<svg
+  class="brand-icon"
+  viewBox="0 0 24 24"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path d={BRAND_ICONS[name]}></path>
+</svg>
+
+<style>
+  .brand-icon {
+    flex: none;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    fill: currentColor;
+  }
+</style>
