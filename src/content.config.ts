@@ -113,11 +113,12 @@ const site = defineCollection({
         .object({
           count: z.number().int().nonnegative().optional(),
           suffix: z.string().optional(),
-          text: z.string().optional(),
+          // Counted at build time: "work" is every experience and project entry.
+          countOf: z.enum(["work", "certifications"]).optional(),
           label: z.string(),
         })
-        .refine((s) => (s.count === undefined) !== (s.text === undefined), {
-          message: "A stat needs exactly one of count or text",
+        .refine((s) => (s.count === undefined) !== (s.countOf === undefined), {
+          message: "A stat needs exactly one of count or countOf",
         }),
     ),
     about: z.object({ bio: z.string(), plan: z.string() }),

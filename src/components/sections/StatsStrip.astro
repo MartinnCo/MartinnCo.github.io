@@ -1,5 +1,5 @@
 ---
-import type { CollectionEntry } from "astro:content";
+import { getCollection, type CollectionEntry } from "astro:content";
 
 interface Props {
   stats: CollectionEntry<"site">["data"]["stats"];
@@ -7,13 +7,16 @@ interface Props {
 
 const { stats } = Astro.props;
 
-const cells = stats.map((stat) => ({
-  ...stat,
-  display:
-    stat.count !== undefined
-      ? `${stat.count.toLocaleString("en-US")}${stat.suffix ?? ""}`
-      : (stat.text ?? ""),
-}));
+const sizeOf = async (name: "experience" | "projects" | "certifications") =>
+  (await getCollection(name)).length;
+const totals = {
+  work: (await sizeOf("experience")) + (await sizeOf("projects")),
+  certifications: await sizeOf("certifications"),
+};
+const cells = stats.map(({ count, countOf, suffix = "", label }) => {
+  const value = countOf ? totals[countOf] : (count ?? 0);
+  return { value, suffix, label, display: `${value}${suffix}` };
+});
 ---
 
 <section class="stats" aria-labelledby="stats-heading" data-stats>
@@ -22,7 +25,7 @@ const cells = stats.map((stat) => ({
   </h2>
   <dl>
     {cells.map((cell) => (
-      <div class:list={{ "is-text": cell.text }}>
+      <div>
         <dt>{cell.label}</dt>
         <dd>
           <span class="sr-only">{cell.display}</span>
@@ -30,7 +33,7 @@ const cells = stats.map((stat) => ({
           <span
             class="value stat-value"
             aria-hidden="true"
-            data-count={cell.count}
+            data-count={cell.value}
             data-suffix={cell.suffix}
           >
             {cell.display}
@@ -78,7 +81,6 @@ const cells = stats.map((stat) => ({
     border-block: 1px solid var(--color-line);
     background: var(--color-surface);
   }
-  /* Three rows per cell (label above, value, label below) so every value lines up. */
   dl {
     margin: 0 auto;
     padding: var(--space-4) var(--gutter);
@@ -86,10 +88,10 @@ const cells = stats.map((stat) => ({
     grid-template-columns: repeat(4, 1fr);
   }
   dl > div {
-    display: grid;
-    grid-row: span 3;
-    grid-template-rows: subgrid;
-    row-gap: var(--space-1);
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: var(--space-1);
     padding-inline: var(--space-3);
     border-inline-start: 1px solid var(--color-line);
   }
@@ -99,27 +101,16 @@ const cells = stats.map((stat) => ({
     border-inline-start: 0;
   }
   dt {
-    grid-row: 3;
     font-family: var(--font-mono);
     font-size: 0.875rem;
     color: var(--color-muted);
   }
-  .is-text dt {
-    grid-row: 1;
-    align-self: end;
-  }
   dd {
-    grid-row: 2;
-    align-self: end;
     margin: 0;
   }
   .value {
     display: block;
     font-size: clamp(2.5rem, 4.6vw, 4.75rem);
-  }
-  .is-text .value {
-    font-size: clamp(1.75rem, 3.2vw, 3.25rem);
-    white-space: nowrap;
   }
   @media (max-width: 760px) {
     dl {
