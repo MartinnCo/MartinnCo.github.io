@@ -41,3 +41,7 @@ Without a direct connection, the data had to come through the web interface. Pyt
 ## What I learned
 
 Most reporting pain is not analysis but plumbing. Once the data arrives on time and in one place, people start asking better questions.
+
+## Related project
+
+[Daily Procurement Spend Forecasting](/projects/procurement-spend-forecasting): a self-initiated pipeline that predicts daily purchasing spend from order history.

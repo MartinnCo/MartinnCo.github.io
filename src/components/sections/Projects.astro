@@ -25,12 +25,12 @@ const actionsFor = (project: CollectionEntry<"projects">): CardAction[] => {
 ---
 
 <section class="section" aria-labelledby="projects">
-  <SectionHeading id="projects" lead="Personal" rest="projects." />
+  <SectionHeading id="projects" lead="Projects." />
   <div class="grid">
     {projects.map((project) => (
       <WorkCard
         title={project.data.title}
-        kind="Personal project"
+        kind={project.data.kind ?? "Personal project"}
         status={project.data.status ?? "Completed"}
         summary={project.data.summary}
         meta={project.data.stage ?? project.data.context ?? project.data.period}

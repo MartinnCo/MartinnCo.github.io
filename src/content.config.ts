@@ -47,6 +47,8 @@ const projects = defineCollection({
       title: z.string(),
       summary: z.string(),
       role: z.string().optional(),
+      // Card label; "Personal project" when left out.
+      kind: z.string().optional(),
       status: z.literal("In progress").optional(),
       stage: z.string().optional(),
       period: z.string(),
