@@ -1,7 +1,8 @@
 /** Fades content in every time it scrolls into view, from above or below. */
 const TARGETS = [
-  ".section > :not(.grid, .cards, .columns, dl)",
-  ".section > :is(.grid, .cards, .columns, dl) > *",
+  ".section > :not([data-each])",
+  // The children of these come in one by one.
+  "[data-each] > *",
   ".case > article > *",
   ".case > section > :not(.gallery)",
   ".case .gallery > *",

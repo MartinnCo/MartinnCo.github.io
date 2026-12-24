@@ -2,125 +2,93 @@
 import type { Profile } from "../../lib/profile";
 import ContactForm from "../ui/ContactForm.astro";
 import SectionHeading from "../ui/SectionHeading.astro";
-import SocialLinks from "../ui/SocialLinks.astro";
 
 interface Props {
   profile: Profile;
 }
 
 const { profile } = Astro.props;
+const { contact, email, linkedin, github } = profile;
 ---
 
 <section class="section" aria-labelledby="contact">
-  <SectionHeading id="contact" title="Get in touch." />
-  <div class="columns">
-    <div class="card">
-      <h3>{profile.contactTitle}</h3>
-      <p>{profile.contactLine}</p>
-      <p class="label">EMAIL</p>
-      <div class="email-row">
-        <a class="email" href={`mailto:${profile.email}`}>
-          {profile.email}
-        </a>
-        <button
-          type="button"
-          class="button"
-          data-copy={profile.email}
-          aria-live="polite"
-          hidden
-        >
-          Copy email
-        </button>
-      </div>
-      <SocialLinks profile={profile} />
+  <div class="cta">
+    <div class="invite">
+      <SectionHeading
+        id="contact"
+        label={contact.eyebrow}
+        title={contact.title}
+      />
+      <p>{contact.line}</p>
+      <ul>
+        <li>
+          <a href={`mailto:${email}`}>{email}</a>
+        </li>
+        <li>
+          <a href={linkedin}>LinkedIn</a>
+        </li>
+        <li>
+          <a href={github}>GitHub</a>
+        </li>
+      </ul>
     </div>
-    <div class="card">
-      <h3>Send me a message</h3>
-      <ContactForm email={profile.email} />
-    </div>
+    <ContactForm email={email} />
   </div>
 </section>
 
-<script>
-  const copy = document.querySelector<HTMLButtonElement>("[data-copy]");
-  if (copy && navigator.clipboard) {
-    copy.hidden = false;
-    copy.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(copy.dataset.copy ?? "");
-        copy.textContent = "Copied";
-      } catch {
-        copy.textContent = "Copy failed";
-      }
-      setTimeout(() => (copy.textContent = "Copy email"), 2000);
-    });
-  }
-</script>
-
 <style>
-  .columns {
+  .cta {
     display: grid;
-    grid-template-columns: 0.9fr 1.1fr;
-    gap: var(--space-2);
-  }
-  .card {
-    display: grid;
-    align-content: start;
-    gap: var(--space-2);
-    padding: var(--space-3);
+    grid-template-columns: 1fr 1.2fr;
+    gap: var(--space-4);
+    padding: var(--space-4);
     border: 1px solid var(--color-line);
-    border-radius: calc(var(--radius) * 2);
-    background: var(--color-surface);
+    border-radius: 1.125rem;
+    background:
+      radial-gradient(circle at 0 0, var(--color-glow), transparent 55%),
+      var(--color-surface);
   }
-  h3 {
-    margin: 0;
-    font-size: 1.25rem;
-    font-weight: 650;
-    line-height: 1.2;
+  .invite :global(.section-heading) {
+    margin-block-end: var(--space-2);
+  }
+  .invite :global(h2) {
+    font-size: clamp(1.875rem, 3.4vw, 3.25rem);
+    line-height: 1.05;
+    text-transform: uppercase;
   }
   p {
     margin: 0;
-    max-inline-size: 48ch;
+    max-inline-size: 40ch;
     color: var(--color-muted);
   }
-  .label {
-    margin-block: var(--space-2) calc(-1 * var(--space-1));
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-  }
-  .email-row {
+  ul {
+    margin: var(--space-2) 0 0;
+    padding: 0;
+    list-style: none;
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2);
+    column-gap: var(--space-3);
   }
-  .email {
-    font-size: 1.25rem;
-    font-weight: 650;
-    color: var(--color-accent);
-    text-underline-offset: 0.2em;
-    overflow-wrap: anywhere;
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    text-underline-offset: 0.3em;
+    text-decoration-color: var(--color-line);
     transition: color var(--duration);
   }
-  .email:hover {
-    color: var(--color-accent-2);
+  a:hover {
+    color: var(--color-accent);
   }
-  [data-copy] {
-    background: none;
-    font: inherit;
-    font-size: 0.9375rem;
-    cursor: pointer;
-  }
-  [data-copy][hidden] {
-    display: none;
-  }
-  @media (max-width: 900px) {
-    .columns {
+  @media (max-width: 1240px) {
+    .cta {
       grid-template-columns: minmax(0, 1fr);
     }
   }
   @media (max-width: 760px) {
-    .card {
+    .cta {
       padding: var(--space-3) var(--space-2);
     }
   }

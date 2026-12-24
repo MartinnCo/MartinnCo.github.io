@@ -5,19 +5,26 @@ import ThemeToggle from "./ThemeToggle.astro";
 
 interface Props {
   name: string;
+  role: string;
 }
 
-const { name } = Astro.props;
+const { name, role } = Astro.props;
 ---
 
 <div class="site-header">
   <a class="brand" href="/" rel="home" aria-label={`${name}, home`}>
     <Logo variant="monogram" size={46} />
-    {name}
+    <span>
+      <span class="name">{name}</span>
+      <span class="role">{role}</span>
+    </span>
   </a>
-  <div class="top">
-    <MainNav />
+  <MainNav />
+  <div class="side">
     <ThemeToggle />
+    <a class="button talk" href="/#contact">
+      Let's talk →
+    </a>
   </div>
 </div>
 
@@ -37,17 +44,54 @@ const { name } = Astro.props;
     display: inline-flex;
     align-items: center;
     gap: var(--space-1);
-    font-weight: 650;
+    line-height: 1.2;
     text-decoration: none;
+    white-space: nowrap;
   }
-  .top {
+  .name,
+  .role {
+    display: block;
+    text-transform: uppercase;
+  }
+  .name {
+    font-family: var(--font-wordmark);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+  }
+  .role {
+    margin-block-start: 0.1875rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    color: var(--color-muted);
+  }
+  .side {
     display: flex;
     align-items: center;
-    gap: var(--space-3);
+    gap: 0.875rem;
   }
-  /* Phones: the section menu holds the links. Without JS they stay here. */
-  @media (max-width: 760px) {
-    :global(.js:has(.pill)) .top :global(.menu) {
+  .talk {
+    border-color: var(--color-accent);
+    border-radius: 999px;
+  }
+  .talk:hover {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+  @media (max-width: 1240px) {
+    .talk {
+      display: none;
+    }
+  }
+  @media (max-width: 359px) {
+    .role {
+      display: none;
+    }
+  }
+  /* Small screens: the section menu holds the links. Without JS they stay here. */
+  @media (max-width: 960px) {
+    :global(.js:has(.pill)) .site-header :global(.menu) {
       display: none;
     }
   }

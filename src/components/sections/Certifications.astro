@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 import BrandIcon from "../ui/BrandIcon.astro";
 import SectionHeading from "../ui/SectionHeading.astro";
@@ -10,10 +11,14 @@ const certifications = (await getCollection("certifications")).sort(
 ---
 
 <section class="section" aria-labelledby="certifications">
-  <SectionHeading id="certifications" title="Certifications." />
-  <ul class="cards">
+  <SectionHeading
+    id="certifications"
+    label="08 / Certifications"
+    title={["Credentials"]}
+  />
+  <ul class="grid grid--4" data-each>
     {certifications.map(({ data }) => (
-      <li class="card">
+      <li class:list={["panel", { "panel--link": data.credentialUrl }]}>
         <span
           class="tile"
           aria-hidden="true"
@@ -22,7 +27,13 @@ const certifications = (await getCollection("certifications")).sort(
             background: BRAND_TILES[data.issuer]?.tile,
           }}
         >
-          {data.icon ? <BrandIcon name={data.icon} /> : data.mark}
+          {data.logo ? (
+            <Image src={data.logo} alt="" width={52} densities={[1, 2]} />
+          ) : data.icon ? (
+            <BrandIcon name={data.icon} />
+          ) : (
+            data.mark
+          )}
         </span>
         <div>
           <h3>{data.name}</h3>
@@ -40,46 +51,42 @@ const certifications = (await getCollection("certifications")).sort(
 </section>
 
 <style>
-  .cards {
+  ul {
     margin: 0;
     padding: 0;
     list-style: none;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
-    gap: var(--space-2);
   }
-  .card {
-    position: relative;
+  .panel {
     display: flex;
-    align-items: flex-start;
-    gap: var(--space-2);
-    padding: var(--space-3) var(--space-2);
-    border: 1px solid var(--color-line);
-    border-radius: calc(var(--radius) * 2);
-    background: var(--color-surface);
+    align-items: center;
+    gap: 0.875rem;
   }
+  /* Issuer logos are drawn for white; the dark ones set their own tile. */
   .tile {
     flex: none;
     display: grid;
     place-items: center;
-    inline-size: 3rem;
-    block-size: 3rem;
+    inline-size: 3.625rem;
+    block-size: 3.625rem;
     border: 1px solid var(--color-line);
-    border-radius: var(--radius);
+    border-radius: 0.75rem;
+    background: #fff;
     font-family: var(--font-mono);
     font-size: 1.125rem;
     font-weight: 700;
-    color: var(--color-accent);
+  }
+  .tile img {
+    block-size: auto;
+    border-radius: 0.375rem;
   }
   h3 {
-    margin: 0;
-    font-size: 1.125rem;
-    font-weight: 650;
-    line-height: 1.25;
+    font-size: 1rem;
+    letter-spacing: 0;
+    text-transform: none;
   }
   p {
     margin: 0.25rem 0 0;
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
     color: var(--color-muted);
   }
   a {
@@ -88,14 +95,5 @@ const certifications = (await getCollection("certifications")).sort(
     font-size: 0.9375rem;
     color: var(--color-accent);
     text-underline-offset: 0.2em;
-  }
-  /* The link covers the whole card. */
-  a::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-  }
-  .card:has(a:hover) {
-    border-color: var(--color-accent-2);
   }
 </style>

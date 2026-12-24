@@ -43,7 +43,7 @@ const profile = await getProfile();
   sections={sections}
 >
   <header class="page-header">
-    <SiteHeader name={profile.name} />
+    <SiteHeader name={profile.name} role={profile.role} />
   </header>
   <main id="main" class="case">
     <a class="back" href={backHref}>

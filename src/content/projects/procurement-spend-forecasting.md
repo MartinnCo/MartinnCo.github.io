@@ -1,9 +1,9 @@
 ---
 title: "Daily Procurement Spend Forecasting"
+card: { title: "Daily Procurement Spend Forecasting", label: "SDI · self-initiated" }
 summary: "A self-initiated forecasting pipeline that predicts daily purchasing spend from order history."
 role: "Self-initiated, built alone"
 period: "Jun 2024 – Aug 2024"
-kind: "Self-initiated project at SDI"
 context: "Self-initiated project at SDI · company data not published"
 stack: ["Python", "pandas", "scikit-learn Pipeline", "XGBoost", "Random Forest", "Gaussian Process", "ARIMA", "TensorFlow/Keras (LSTM, GRU, RNN)"]
 repo: ""

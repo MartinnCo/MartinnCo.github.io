@@ -19,24 +19,30 @@ import Logo from "./Logo.astro";
 
 <script>
   const SEEN_KEY = "assistant-seen";
-  const launcher = document.querySelector<HTMLElement>("[data-assistant-open]");
+  const launcher = document.querySelector<HTMLElement>(".launcher");
+  const openers = document.querySelectorAll<HTMLElement>(
+    "[data-assistant-open]",
+  );
   const dialog = document.querySelector<HTMLDialogElement>("#assistant");
 
   if (launcher && dialog) {
     let started = false;
-    launcher.addEventListener("click", async () => {
+    const open = async (opener: HTMLElement) => {
       // Loaded before the panel shows, so nothing in it is ever dead.
       const { startAssistant } = await import("../../lib/assistant");
       if (!started) startAssistant(dialog);
       started = true;
       if (dialog.open) return;
       // Safari does not focus a tapped button, so closing could not return here.
-      launcher.focus();
+      opener.focus();
       dialog.showModal();
       // On touch screens this would open the keyboard over the suggestions.
       if (matchMedia("(pointer: fine)").matches)
         dialog.querySelector("input")?.focus();
-    });
+    };
+    openers.forEach((opener) =>
+      opener.addEventListener("click", () => open(opener)),
+    );
 
     try {
       if (!localStorage.getItem(SEEN_KEY)) {

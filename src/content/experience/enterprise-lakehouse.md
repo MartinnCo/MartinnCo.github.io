@@ -4,6 +4,11 @@ summary: "Turning 18 source systems and 2,000+ KPI requests into governed, AI-re
 role: "BA Lead (10-member BA team)"
 period: "May 2025 – present"
 client: "National government ministry (name withheld)"
+card:
+  company: "Viettel Solutions"
+  role: "BA Lead"
+  line: "Enterprise lakehouse for a government ministry"
+  logo: ../../assets/logos/viettel.png
 stack: ["Kafka", "Debezium (CDC)", "Apache Airflow", "Apache Iceberg", "PostgreSQL", "Apache Superset", "MCP", "MDM", "Metadata management"]
 cover: ../../assets/diagrams/lakehouse-architecture-light.svg
 coverDark: ../../assets/diagrams/lakehouse-architecture-dark.svg

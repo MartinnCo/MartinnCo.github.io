@@ -1,5 +1,6 @@
 ---
 title: "E-Commerce & Smart Logistics Command Center"
+card: { title: "E-Commerce & Smart Logistics Command Center", label: "Power BI" }
 summary: "A three-page Power BI dashboard for a fictional Vietnamese e-commerce and logistics business, built end to end on synthetic data."
 period: "May 2026"
 context: "Personal project · synthetic data"
@@ -33,7 +34,7 @@ gallery:
     alt: "Logistics and SLA Performance page: KPI cards, an SLA gauge, average delivery hours versus target by hub, late and return rate by region, and weekly delivery hours versus target."
     caption: "Logistics & SLA Performance: are we delivering on time?"
 featured: true
-order: 5
+order: 3
 ---
 
 ## Problem

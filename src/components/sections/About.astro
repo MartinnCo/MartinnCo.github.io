@@ -1,76 +1,141 @@
 ---
-import { getCollection, type CollectionEntry } from "astro:content";
-import StatsStrip from "../ui/StatsStrip.astro";
+import type { Profile } from "../../lib/profile";
+import HexIcon from "../ui/HexIcon.astro";
+import Logo from "../ui/Logo.astro";
+import SectionHeading from "../ui/SectionHeading.astro";
 
 interface Props {
-  about: CollectionEntry<"site">["data"]["about"];
-  stats: CollectionEntry<"site">["data"]["stats"];
+  about: Profile["about"];
 }
 
-const { about, stats } = Astro.props;
-
-const learning = (await getCollection("learning")).sort(
-  (a, b) => a.data.order - b.data.order,
-);
+const { about } = Astro.props;
 ---
 
 <section class="section" aria-labelledby="about">
-  <h2 id="about">01 — About</h2>
-  <p class="lead">{about.bio}</p>
-  <StatsStrip stats={stats} />
-  <div class="columns">
-    <div>
-      <h3>Next step</h3>
-      <p>{about.plan}</p>
+  <div class="columns" data-each>
+    <div class="seal">
+      <Logo variant="seal" size={220} />
+      <p class="alias">
+        Also known as <b>{about.alias}</b>
+      </p>
     </div>
-    <div>
-      <h3>Learning</h3>
-      <ul>
-        {learning.map(({ data }) => (
-          <li>{data.oneLine}</li>
-        ))}
-      </ul>
+    <div class="text">
+      <SectionHeading id="about" label="02 / About me" title={about.title} />
+      <p>{about.bio}</p>
+      <a class="button" href="#experience">
+        See my experience →
+      </a>
     </div>
+    <ul>
+      {about.principles.map(({ icon, title, text }) => (
+        <li>
+          <HexIcon name={icon} />
+          <div>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
 
 <style>
-  h2,
-  h3 {
-    margin: 0 0 var(--space-2);
-    font-family: var(--font-mono);
-    font-size: 0.9375rem;
-    font-weight: 500;
-    color: var(--color-accent);
-  }
-  h2 {
-    scroll-margin-block-start: var(--space-4);
-  }
-  .lead {
-    margin: 0 0 var(--space-4);
-    max-inline-size: 30ch;
-    font-family: var(--font-display);
-    font-size: clamp(1.375rem, 2.4vw, 2.125rem);
-    font-weight: 500;
-    line-height: 1.3;
-  }
   .columns {
     display: grid;
-    grid-template-columns: 3fr 2fr;
-    gap: var(--space-3) var(--space-5);
-    margin-block-start: var(--space-4);
+    grid-template-columns: 0.8fr 1.2fr 1fr;
+    align-items: start;
+    gap: var(--space-4);
+  }
+  .seal {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 5;
+    border: 1px solid var(--color-line);
+    border-radius: 1.125rem;
+    background: radial-gradient(
+      circle at 50% 40%,
+      var(--color-glow),
+      transparent 70%
+    );
+  }
+  .seal :global(img) {
+    inline-size: 72%;
+    block-size: auto;
+  }
+  .alias {
+    position: absolute;
+    inset: auto auto 1.75rem -0.75rem;
+    margin: 0;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.625rem;
+    background: var(--color-bg);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
     color: var(--color-muted);
   }
-  .columns p,
+  .alias b {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .text :global(.section-heading) {
+    margin-block-end: var(--space-2);
+  }
+  .text :global(em) {
+    font-style: italic;
+  }
+  .text > p {
+    margin: 0 0 var(--space-3);
+    max-inline-size: 56ch;
+    color: var(--color-muted);
+  }
   ul {
     margin: 0;
     padding: 0;
-    max-inline-size: 60ch;
     list-style: none;
+    display: grid;
+    gap: 1.125rem;
+  }
+  li {
+    display: flex;
+    gap: 0.875rem;
+    padding-block-end: 1.125rem;
+    border-block-end: 1px dashed var(--color-line);
+  }
+  li p {
+    margin: 0.25rem 0 0;
+    font-size: 0.9375rem;
+    color: var(--color-muted);
+  }
+  @media (max-width: 1240px) {
+    .columns {
+      grid-template-columns: 0.7fr 1.3fr;
+    }
+    ul {
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--space-4);
+    }
   }
   @media (max-width: 760px) {
-    .columns {
+    .columns,
+    ul {
       grid-template-columns: minmax(0, 1fr);
+    }
+    .seal {
+      aspect-ratio: 4 / 3;
+    }
+    .seal :global(img) {
+      inline-size: 55%;
+    }
+    .alias {
+      inset-inline-start: var(--space-2);
+      inset-block-end: var(--space-2);
     }
   }
 </style>

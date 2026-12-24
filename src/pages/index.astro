@@ -1,11 +1,16 @@
 ---
+import headlineFont from "@fontsource/playfair-display/files/playfair-display-latin-500-normal.woff2?url";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import About from "../components/sections/About.astro";
 import Certifications from "../components/sections/Certifications.astro";
 import Contact from "../components/sections/Contact.astro";
 import Experience from "../components/sections/Experience.astro";
 import Hero from "../components/sections/Hero.astro";
+import Process from "../components/sections/Process.astro";
 import Projects from "../components/sections/Projects.astro";
+import Services from "../components/sections/Services.astro";
+import Skills from "../components/sections/Skills.astro";
+import StatsStrip from "../components/ui/StatsStrip.astro";
 import { SECTIONS } from "../lib/nav";
 import { getProfile } from "../lib/profile";
 
@@ -16,13 +21,26 @@ const profile = await getProfile();
   title={profile.name}
   description={profile.intro}
   sections={SECTIONS}
+  headingFont={headlineFont}
 >
   <Hero profile={profile} />
   <main id="main">
-    <About about={profile.about} stats={profile.stats} />
+    <div class="stats">
+      <StatsStrip stats={profile.stats} />
+    </div>
+    <About about={profile.about} />
+    <Services services={profile.services} />
     <Experience />
     <Projects />
+    <Skills skills={profile.skills} />
+    <Process steps={profile.process} />
     <Certifications />
     <Contact profile={profile} />
   </main>
 </BaseLayout>
+
+<style>
+  .stats {
+    padding-inline: var(--gutter) var(--gutter-end);
+  }
+</style>

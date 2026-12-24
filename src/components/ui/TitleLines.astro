@@ -1,0 +1,35 @@
+---
+interface Props {
+  /** One string per row; *stars* mark accented words. */
+  lines: string[];
+}
+
+const { lines } = Astro.props;
+// Splitting on "*" puts the accented words at the odd positions.
+const rows = lines.map((line) => line.split("*"));
+---
+
+{rows.map((parts) => (
+  <span class="row">
+    {parts.map((part, i) =>
+      i % 2 ? <em class="accent">{part}</em> : part,
+    )}{" "}
+  </span>
+))}
+
+<style>
+  .row {
+    display: block;
+  }
+  .accent {
+    font-style: inherit;
+    color: var(--color-accent);
+  }
+  @supports (background-clip: text) {
+    .accent {
+      background: var(--gradient-accent);
+      background-clip: text;
+      color: transparent;
+    }
+  }
+</style>

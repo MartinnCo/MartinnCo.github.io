@@ -7,6 +7,11 @@ summary: "Faster, more reliable reporting for sales, production and inventory pl
 role: "Business Analyst"
 period: "Sep 2022 – Sep 2023"
 client: "Minth Tennessee International, Lewisburg, TN"
+card:
+  company: "Minth"
+  role: "Business Analyst"
+  line: "Manufacturing analytics on Plex ERP"
+  logo: ../../assets/logos/minth.png
 stack: ["SQL", "Power BI", "ERP data", "MRP planning", "Plex ERP"]
 featured: true
 order: 3

@@ -54,7 +54,7 @@ const configured = Boolean(service && template && key);
         maxlength="254"
       />
     </label>
-    <label class="wide">
+    <label>
       Reason
       <select name="reason" required>
         {REASONS.map((reason) => (
@@ -78,7 +78,7 @@ const configured = Boolean(service && template && key);
       <input name="website" tabindex="-1" autocomplete="off" />
     </label>
     <button type="submit" class="button button--primary">
-      Send
+      Send message →
     </button>
   </fieldset>
   <p class="status" role="status">
@@ -189,7 +189,7 @@ const configured = Boolean(service && template && key);
   }
   fieldset {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-2);
     margin: 0;
     padding: 0;
@@ -227,9 +227,8 @@ const configured = Boolean(service && template && key);
     inset-inline-start: -999rem;
   }
   button {
-    justify-self: start;
-    font: inherit;
-    font-weight: 560;
+    grid-column: 1 / -1;
+    justify-self: end;
     cursor: pointer;
   }
   fieldset:disabled {
@@ -251,7 +250,7 @@ const configured = Boolean(service && template && key);
   a {
     color: var(--color-accent);
   }
-  @media (max-width: 480px) {
+  @media (max-width: 760px) {
     fieldset {
       grid-template-columns: minmax(0, 1fr);
     }

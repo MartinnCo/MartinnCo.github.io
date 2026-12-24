@@ -11,7 +11,7 @@ const profile = await getProfile();
   description="This page does not exist."
 >
   <header class="page-header">
-    <SiteHeader name={profile.name} />
+    <SiteHeader name={profile.name} role={profile.role} />
   </header>
   <main id="main" class="not-found">
     <h1>Page not found.</h1>

@@ -1,0 +1,93 @@
+---
+import type { Profile } from "../../lib/profile";
+import BrandIcon from "../ui/BrandIcon.astro";
+import SectionHeading from "../ui/SectionHeading.astro";
+
+interface Props {
+  skills: Profile["skills"];
+}
+
+const { skills } = Astro.props;
+---
+
+<section class="section" aria-labelledby="skills">
+  <SectionHeading
+    id="skills"
+    label="06 / Tools & skills"
+    title={["What I work with"]}
+  />
+  <div data-each>
+    {skills.map(({ group, items }) => (
+      <div class="row">
+        <h3>{group}</h3>
+        <ul>
+          {items.map(({ name, icon, mark }) => (
+            <li>
+              {icon ? (
+                <BrandIcon name={icon} />
+              ) : (
+                <span class="mark" aria-hidden="true">
+                  {mark}
+                </span>
+              )}
+              {name}
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .row {
+    display: grid;
+    grid-template-columns: 12.5rem 1fr;
+    align-items: center;
+    gap: var(--space-2);
+    padding-block: 0.875rem;
+    border-block-start: 1px dashed var(--color-line);
+  }
+  h3 {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+  }
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5625rem;
+    padding: 0.5rem 0.875rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.625rem;
+    background: var(--color-surface);
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+  .mark {
+    min-inline-size: 1.125rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--color-accent);
+  }
+  @media (max-width: 760px) {
+    .row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

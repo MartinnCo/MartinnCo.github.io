@@ -1,5 +1,6 @@
 ---
 title: "End-to-End Azure Data Pipeline"
+card: { title: "Azure Data Pipeline", label: "Self-study" }
 summary: "Self-built end-to-end pipeline on Azure: on-premises SQL Server into a Bronze/Silver/Gold data lake, transformed with Databricks and served through Synapse to Power BI."
 period: "Feb 2024 – Mar 2024"
 context: "Self-study project"

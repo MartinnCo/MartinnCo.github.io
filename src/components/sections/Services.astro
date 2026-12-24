@@ -1,0 +1,58 @@
+---
+import type { Profile } from "../../lib/profile";
+import SectionHeading from "../ui/SectionHeading.astro";
+
+interface Props {
+  services: Profile["services"];
+}
+
+const { services } = Astro.props;
+---
+
+<section class="section" aria-labelledby="services">
+  <SectionHeading
+    id="services"
+    label="03 / What I do"
+    title={["How I can help"]}
+  />
+  <div class="grid grid--4" data-each>
+    {services.map(({ title, text, href }, i) => (
+      <article class="panel panel--link">
+        <p class="index" aria-hidden="true">
+          {String(i + 1).padStart(2, "0")}
+        </p>
+        <h3>
+          <a href={href}>
+            {title}
+            <span class="sr-only">: see an example</span>
+          </a>
+        </h3>
+        <p>{text}</p>
+        <span class="arrow" aria-hidden="true">
+          →
+        </span>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .panel {
+    display: grid;
+    align-content: start;
+    gap: 0.625rem;
+  }
+  p {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: var(--color-muted);
+  }
+  .index {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--color-accent);
+  }
+  .arrow {
+    color: var(--color-accent);
+  }
+</style>

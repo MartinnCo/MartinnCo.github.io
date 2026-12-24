@@ -6,16 +6,21 @@ export interface PageSection {
 /** Sections of the home page, in page order. */
 export const SECTIONS: PageSection[] = [
   { id: "about", label: "About" },
+  { id: "services", label: "What I do" },
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
+  { id: "skills", label: "Skills" },
+  { id: "process", label: "Process" },
   { id: "certifications", label: "Certifications" },
   { id: "contact", label: "Contact" },
 ];
 
-export const NAV = SECTIONS.map(({ id, label }) => ({
-  href: `/#${id}`,
-  label,
-}));
+/** The header has room for six; the section menu lists them all. */
+const NOT_IN_NAV = ["services", "certifications"];
+
+export const NAV = SECTIONS.filter(({ id }) => !NOT_IN_NAV.includes(id)).map(
+  ({ id, label }) => ({ href: `/#${id}`, label }),
+);
 
 /** Main headings of a Markdown page. "Key decision: why Python" becomes "Key decision". */
 export const toSections = (

@@ -1,18 +1,94 @@
+# In titles, each line is one row on the page and *stars* mark the words in the accent colour.
 - id: profile
   name: "Huy Co"
-  headline: "I turn scattered enterprise data into numbers people can trust."
-  intro: "BA Lead on a national government data lakehouse. Now building toward data science and GIS."
-  roles: ["Business Analyst", "Data Analyst", "Data Science & GIS learner"]
+  role: "Data · Business Analyst"
+  eyebrow: "From scattered data to"
+  headline: ["Clear", "questions.", "*Trusted*", "numbers."]
+  intro: "I'm Huy Co, a data-focused Business Analyst. I turn scattered enterprise data into numbers people can trust, and I'm building toward data science and GIS."
+  availability: "Open to new roles"
   stats:
-    - { count: 4, suffix: "+", label: "years of experience" }
-    - { countOf: work, label: "work & personal projects" }
-    - { countOf: certifications, label: "certifications" }
-    - { text: "B.S.", label: "Information Systems Mgmt · BGSU" }
+    - { icon: clock, count: 4, suffix: "+", label: "years of experience" }
+    - { icon: building, countOf: companies, label: "companies" }
+    - { icon: window, countOf: work, label: "work & personal projects" }
+    - { icon: medal, countOf: certifications, label: "certifications" }
+    - { icon: cap, text: "B.S.", label: "Information Systems\u00A0·\u00A0BGSU" }
   about:
-    bio: "I'm Huy, a data-focused Business Analyst. For more than four years I've turned business questions into KPI definitions, data models and governance rules that engineers can build on."
-    plan: "From February 2027 I'll be studying for a Master of Data Science at the University of Waikato, with an AI endorsement and GIS electives. I want to combine data engineering with machine learning and spatial analysis, the direction my GeoLakehouse and Risk Lab projects are taking."
-  contactTitle: "Let's talk about data"
-  contactLine: "Open to roles across business analysis, data analytics, data engineering, data science and GIS."
+    alias: "Martin"
+    title: ["Data is not just numbers.", "It's how I *solve problems.*"]
+    bio: "For more than four years I've turned business questions into KPI definitions, data models and governance rules that engineers can build on, across a national government lakehouse, procurement and manufacturing. I hold a B.S. in Information Systems Management from Bowling Green State University, and from February 2027 I'll study for a Master of Data Science at the University of Waikato."
+    principles:
+      - icon: list
+        title: "Business-first questions"
+        text: "Every model starts from a decision someone needs to make."
+      - icon: model
+        title: "Model before you build"
+        text: "KPI definitions, data models and master-data rules come before any pipeline."
+      - icon: trace
+        title: "Numbers you can trace"
+        text: "Data-quality rules and lineage, so every figure has a source."
+      - icon: arrow
+        title: "Clear handoffs"
+        text: "Specs engineers can build on and stakeholders can sign off."
+  # Each service links to work that shows it.
+  services:
+    - title: "Business & data analysis"
+      text: "Requirements, KPI definitions and acceptance criteria for data platforms."
+      href: "/experience/enterprise-lakehouse#my-role"
+    - title: "Data modelling & governance"
+      text: "Lakehouse layers, master data, data-quality rules and metadata."
+      href: "/experience/enterprise-lakehouse#data-quality"
+    - title: "BI & dashboards"
+      text: "Power BI and Superset dashboards with DAX measures people act on."
+      href: "/projects/ecommerce-command-center"
+    - title: "Python & analytics"
+      text: "Pipelines, forecasting and risk models in Python."
+      href: "/projects/portfolio-risk-lab"
+  skills:
+    - group: "Analysis & BI"
+      items:
+        - { name: "SQL", mark: "SQL" }
+        - { name: "Power BI", mark: "BI" }
+        - { name: "DAX", mark: "Σ" }
+        - { name: "Superset", icon: superset }
+        - { name: "Requirements & KPIs", mark: "◇" }
+    - group: "Data engineering"
+      items:
+        - { name: "Kafka", icon: kafka }
+        - { name: "Airflow", icon: airflow }
+        - { name: "Apache Iceberg", mark: "❄\uFE0E" }
+        - { name: "PostgreSQL", icon: postgresql }
+        - { name: "Databricks", icon: databricks }
+        - { name: "Spark", icon: spark }
+        - { name: "DuckDB", icon: duckdb }
+    - group: "Python & ML"
+      items:
+        - { name: "Python", icon: python }
+        - { name: "pandas", icon: pandas }
+        - { name: "NumPy", icon: numpy }
+        - { name: "scikit-learn", icon: scikitlearn }
+        - { name: "XGBoost", mark: "XG" }
+        - { name: "Monte Carlo", mark: "∿" }
+    - group: "Tools"
+      items:
+        - { name: "Git", icon: git }
+        - { name: "GitHub", icon: github }
+        - { name: "Jupyter", icon: jupyter }
+        - { name: "Claude Code", icon: claude }
+  process:
+    - title: "Discover"
+      text: "Interview stakeholders and survey the source systems."
+    - title: "Define"
+      text: "Turn questions into KPI definitions and acceptance criteria."
+    - title: "Model"
+      text: "Design data models, master data and data-quality rules."
+    - title: "Validate"
+      text: "Test with engineers against source data before sign-off."
+    - title: "Deliver"
+      text: "Hand over, document, and keep improving."
+  contact:
+    eyebrow: "Have a question your data can't answer yet?"
+    title: ["Bring the question.", "*I'll find the number.*"]
+    line: "Open to roles across business analysis, data analytics, data engineering, data science and GIS."
   tagline: "Data-focused Business Analyst building toward data science and GIS."
   email: "huydcjobs@gmail.com"
   linkedin: "https://www.linkedin.com/in/huy-c-36952316b/"

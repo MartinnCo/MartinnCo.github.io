@@ -1,9 +1,8 @@
 ---
 import type { Profile } from "../../lib/profile";
-import ContactActions from "../ui/ContactActions.astro";
 import Globe from "../ui/Globe.astro";
-import RotatingRole from "../ui/RotatingRole.astro";
 import SiteHeader from "../ui/SiteHeader.astro";
+import TitleLines from "../ui/TitleLines.astro";
 
 interface Props {
   profile: Profile;
@@ -13,14 +12,27 @@ const { profile } = Astro.props;
 ---
 
 <header class="hero">
-  <SiteHeader name={profile.name} />
+  <SiteHeader name={profile.name} role={profile.role} />
 
   <div class="columns">
     <div class="intro">
-      <RotatingRole roles={profile.roles} />
-      <h1 class="title">{profile.headline}</h1>
-      <p class="context">{profile.intro}</p>
-      <ContactActions profile={profile} />
+      <p class="index" aria-hidden="true">
+        01
+      </p>
+      <p class="eyebrow">{profile.eyebrow}</p>
+      <h1>
+        <TitleLines lines={profile.headline} />
+      </h1>
+      <p class="lede">{profile.intro}</p>
+      <div class="button-row">
+        <a class="button button--primary" href="#projects">
+          View my work →
+        </a>
+        <a class="button" href="#contact">
+          Email me
+        </a>
+      </div>
+      <p class="status">{profile.availability}</p>
     </div>
     <Globe />
   </div>
@@ -31,9 +43,9 @@ const { profile } = Astro.props;
     position: relative;
     isolation: isolate;
     overflow: clip;
-    padding: var(--space-page) var(--gutter) var(--space-4);
+    padding: var(--space-3) var(--gutter) var(--space-4);
     display: grid;
-    gap: var(--space-5);
+    gap: var(--space-3);
     animation: enter var(--duration-enter) ease-out both;
   }
   /* Faint glow at the top-right edge, kept away from the text. */
@@ -49,27 +61,74 @@ const { profile } = Astro.props;
   }
   .columns {
     display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-columns: 1.05fr 0.95fr;
     align-items: center;
     gap: var(--space-3);
   }
   .intro {
-    display: grid;
-    gap: var(--space-3);
+    position: relative;
   }
-  .title {
-    margin: 0;
-    font-size: clamp(2.125rem, 4.4vw, 4rem);
-    font-weight: 600;
-    letter-spacing: -0.025em;
-    line-height: 1.04;
-    text-wrap: balance;
+  h1 {
+    margin: 1.125rem 0 1.375rem;
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 6.4vw, 6rem);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    text-transform: uppercase;
   }
-  .context {
-    margin: 0;
-    max-inline-size: 48ch;
-    font-size: clamp(1.125rem, 1.4vw, 1.375rem);
+  .lede {
+    margin: 0 0 1.875rem;
+    max-inline-size: 46ch;
     color: var(--color-muted);
+  }
+  .status {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: var(--space-3) 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .status::before {
+    content: "";
+    margin-inline-start: 0.25rem;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: 50%;
+    background: var(--color-ok);
+    box-shadow: 0 0 0 0.25rem
+      color-mix(in srgb, var(--color-ok) 18%, transparent);
+  }
+  /* "01" and its line stand in the page margin, so only where there is one. */
+  .index {
+    display: none;
+  }
+  @media (min-width: 1100px) {
+    /* Keeps the figures below the first screen, clear of the assistant button. */
+    .columns {
+      min-block-size: min(86svh, 51rem);
+    }
+    .index {
+      position: absolute;
+      inset: 7.5rem auto auto -1.75rem;
+      display: grid;
+      justify-items: center;
+      gap: 0.625rem;
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--color-muted);
+    }
+    .index::after {
+      content: "";
+      inline-size: 1px;
+      block-size: 5rem;
+      background: linear-gradient(var(--color-accent), transparent);
+    }
   }
   @keyframes enter {
     from {
@@ -77,11 +136,15 @@ const { profile } = Astro.props;
     }
   }
   @media (max-width: 760px) {
-    .hero {
-      gap: var(--space-2);
-    }
     .columns {
       grid-template-columns: minmax(0, 1fr);
+    }
+    h1 {
+      font-size: clamp(2.5rem, 13vw, 4.5rem);
+    }
+    /* Leaves room for the assistant button beside the two actions. */
+    .button {
+      padding-inline: 1.125rem;
     }
   }
 </style>

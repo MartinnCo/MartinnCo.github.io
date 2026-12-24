@@ -17,7 +17,9 @@
     "@astrojs/check": "0.9.12",
     "@fontsource-variable/jetbrains-mono": "5.3.1",
     "@fontsource-variable/space-grotesk": "5.3.1",
+    "@fontsource/cinzel": "5.3.1",
     "@fontsource/ibm-plex-sans": "5.3.1",
+    "@fontsource/playfair-display": "5.3.1",
     "astro": "7.5.3",
     "typescript": "6.0.3"
   },

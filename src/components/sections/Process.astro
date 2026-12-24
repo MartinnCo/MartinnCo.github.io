@@ -1,0 +1,106 @@
+---
+import type { Profile } from "../../lib/profile";
+import SectionHeading from "../ui/SectionHeading.astro";
+
+interface Props {
+  steps: Profile["process"];
+}
+
+const { steps } = Astro.props;
+---
+
+<section class="section" aria-labelledby="process">
+  <SectionHeading
+    id="process"
+    label="07 / How I work"
+    title={["From question to trusted number"]}
+  />
+  <ol data-each>
+    {steps.map(({ title, text }, i) => (
+      <li>
+        <span class="node" aria-hidden="true">
+          {String(i + 1).padStart(2, "0")}
+        </span>
+        <h3>{title}</h3>
+        <p>{text}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  ol {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+  }
+  ol::before {
+    content: "";
+    position: absolute;
+    inset: 1.375rem 4% auto;
+    block-size: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--color-accent),
+      var(--color-accent-2),
+      transparent
+    );
+  }
+  li {
+    position: relative;
+    padding-inline-end: 1.125rem;
+  }
+  .node {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    margin-block-end: 1.125rem;
+    border: 1px solid var(--color-accent);
+    border-radius: 50%;
+    background: var(--color-bg);
+    box-shadow: 0 0 1.125rem var(--color-glow);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-accent);
+  }
+  p {
+    margin: 0.375rem 0 0;
+    max-inline-size: 26ch;
+    font-size: 0.9375rem;
+    color: var(--color-muted);
+  }
+  @media (max-width: 900px) {
+    ol {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-3);
+    }
+    ol::before {
+      inset: 0 auto 0 1.375rem;
+      inline-size: 1px;
+      block-size: auto;
+      background: linear-gradient(
+        transparent,
+        var(--color-accent),
+        var(--color-accent-2),
+        transparent
+      );
+    }
+    li {
+      min-block-size: 2.75rem;
+      padding-inline: 3.75rem 0;
+    }
+    .node {
+      position: absolute;
+      inset: -0.375rem auto auto 0;
+    }
+    p {
+      max-inline-size: none;
+    }
+  }
+</style>

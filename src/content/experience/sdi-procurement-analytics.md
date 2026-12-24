@@ -7,6 +7,11 @@ summary: "Automating how purchasing data in Coupa reaches the buyers and manager
 role: "Operations Analyst"
 period: "Nov 2023 – Feb 2025"
 client: "SDI Inc., Los Angeles, CA"
+card:
+  company: "SDI"
+  role: "Operations Analyst"
+  line: "Procurement analytics on Coupa"
+  logo: ../../assets/logos/sdi.png
 stack: ["Python", "BeautifulSoup", "pandas", "python-docx", "Power BI", "DAX", "Coupa", "NLP (word frequency, n-grams)"]
 featured: true
 order: 2

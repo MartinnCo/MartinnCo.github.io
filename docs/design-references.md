@@ -6,7 +6,14 @@ Các trang dưới đây chỉ để **học ý tưởng**, không sao chép. H�
 
 Ảnh chụp màn hình để trong `docs/references/` (tên file ghi ở từng mục).
 
-## ✅ Điều chỉnh đã chốt (21/12/2026): ưu tiên hơn mọi mục bên dưới
+## ✅ Trang chủ v2 (24/12/2026): ưu tiên hơn mọi mục bên dưới
+
+- Thứ tự: Hero → số liệu → About → What I do → Experience → Projects → Tools & skills → How I work → Certifications → Contact. Nhãn mục dạng `0X / Tên`.
+- Tiêu đề trang chủ dùng Playfair Display, tên thương hiệu dùng Cinzel, nhãn và nút dùng JetBrains Mono viết hoa.
+- Thẻ Experience có logo công ty trên nền trắng; thẻ Projects chỉ có ảnh bìa, tên và nhãn ngắn. Chi tiết nằm ở trang riêng.
+- Learning không còn hiện trên trang chủ.
+
+## ✅ Điều chỉnh đã chốt (21/12/2026)
 
 1. **Bố cục giữ hai mục riêng:** Experience (3 thẻ, mỗi thẻ có trang `/experience/<slug>`; trước đây gọi là Case studies) và Projects (thẻ; dự án đã xong có trang chi tiết `/projects/<slug>`, kể cả Portfolio Risk Lab; dự án đang làm như GeoLakehouse link sang GitHub). Không gộp thành một lưới 01–06. Ý tưởng thẻ ở mục 4 (ảnh 16:10, số thứ tự, nhãn trạng thái, tối đa 2 nút) áp dụng cho cả hai mục.
 2. **Ảnh minh họa chỉ dùng sơ đồ tự vẽ (SVG):** sơ đồ kiến trúc hoặc pipeline. Không dùng mockup dashboard dữ liệu giả cho SDI/Minth, không dùng biểu đồ so sánh mô hình cho forecast. Chưa có sơ đồ thì để ô giữ chỗ `TODO: ảnh`.

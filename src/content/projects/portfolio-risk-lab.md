@@ -1,5 +1,6 @@
 ---
 title: "Portfolio Risk Lab: Monte Carlo VaR"
+card: { title: "Portfolio Risk Lab", label: "Monte Carlo VaR" }
 summary: "How much could a stock portfolio lose in a day or a month? Four ways to estimate it, each tested against 2,479 days of real market history."
 period: "Nov – Dec 2026"
 context: "Personal project · real market data"
@@ -45,7 +46,7 @@ gallery:
     imageDark: ../../assets/projects/portfolio-risk-lab/risk-share-dark.png
     alt: "Bar chart of each stock's share of the parametric VaR: TSLA 33.8%, NVDA 22.7%, AAPL 14.8%, MSFT 13.2%, JPM 10.7%, PEP 3.3%, KO 1.6%."
     caption: "Risk share: equal money, unequal risk"
-order: 3
+order: 2
 ---
 
 ## Question

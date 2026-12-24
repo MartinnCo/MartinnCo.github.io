@@ -6,17 +6,17 @@
 - id: google-data-analytics
   name: "Google Data Analytics"
   issuer: "Google · Coursera"
-  icon: google
+  logo: ../../assets/logos/cert-google-data-analytics.png
   order: 2
 - id: google-business-intelligence
   name: "Google Business Intelligence"
   issuer: "Google · Coursera"
-  icon: google
+  logo: ../../assets/logos/cert-google-bi.png
   order: 3
 - id: microsoft-data-analyst-associate
   name: "Microsoft Certified: Data Analyst Associate"
   issuer: "Microsoft"
-  mark: "MS"
+  logo: ../../assets/logos/cert-microsoft-pl300.png
   order: 4
 - id: tryhackme-jr-penetration-tester
   name: "Jr Penetration Tester (legacy)"

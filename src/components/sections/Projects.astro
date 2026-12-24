@@ -1,44 +1,31 @@
 ---
-import { getCollection, type CollectionEntry } from "astro:content";
+import { getCollection } from "astro:content";
 import SectionHeading from "../ui/SectionHeading.astro";
-import WorkCard, { type CardAction } from "../ui/WorkCard.astro";
+import WorkCard from "../ui/WorkCard.astro";
 import { hasDetailPage } from "../../lib/projects";
 
 const projects = (await getCollection("projects")).sort(
   (a, b) => a.data.order - b.data.order,
 );
-
-const actionsFor = (project: CollectionEntry<"projects">): CardAction[] => {
-  const { id, data } = project;
-  return [
-    ...(hasDetailPage(project)
-      ? [{ href: `/projects/${id}`, label: "View details" }]
-      : []),
-    ...(data.demoUrl
-      ? [{ href: data.demoUrl, label: "Try it", external: true }]
-      : []),
-    ...(data.repo
-      ? [{ href: data.repo, label: "View on GitHub", external: true }]
-      : []),
-  ];
-};
 ---
 
 <section class="section" aria-labelledby="projects">
-  <SectionHeading id="projects" title="Projects." />
-  <div class="grid">
+  <SectionHeading
+    id="projects"
+    label="05 / Selected work"
+    title={["Projects"]}
+  />
+  <div class="grid grid--5" data-each>
     {projects.map((project) => (
       <WorkCard
-        title={project.data.title}
-        kind={project.data.kind ?? "Personal project"}
-        status={project.data.status ?? "Completed"}
-        summary={project.data.summary}
-        meta={project.data.stage ?? project.data.context ?? project.data.period}
-        stack={project.data.stack}
+        title={project.data.card.title}
+        label={project.data.card.label}
         cover={project.data.cover}
         coverDark={project.data.coverDark}
-        coverAlt={project.data.coverAlt}
-        actions={actionsFor(project)}
+        href={
+          hasDetailPage(project) ? `/projects/${project.id}` : project.data.repo
+        }
+        external={!hasDetailPage(project)}
       />
     ))}
   </div>

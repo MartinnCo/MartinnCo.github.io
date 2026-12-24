@@ -4,6 +4,9 @@ import "@fontsource/ibm-plex-sans/latin-400.css";
 import "@fontsource/ibm-plex-sans/latin-500.css";
 import "@fontsource/ibm-plex-sans/latin-600.css";
 import "@fontsource-variable/jetbrains-mono/wght.css";
+import "@fontsource/playfair-display/latin-500.css";
+import "@fontsource/playfair-display/latin-500-italic.css";
+import "@fontsource/cinzel/latin-600.css";
 import displayFont from "@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url";
 import "../styles/global.css";
 import Assistant from "../components/ui/Assistant.astro";
@@ -16,9 +19,16 @@ interface Props {
   description: string;
   /** Listed in the section menu; pages with fewer than two have no menu. */
   sections?: PageSection[];
+  /** Font file of the main heading, loaded early. */
+  headingFont?: string;
 }
 
-const { title, description, sections = [] } = Astro.props;
+const {
+  title,
+  description,
+  sections = [],
+  headingFont = displayFont,
+} = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL("/og.png", Astro.site);
 ---
@@ -52,7 +62,7 @@ const ogImage = new URL("/og.png", Astro.site);
     <meta name="twitter:card" content="summary_large_image" />
     <link
       rel="preload"
-      href={displayFont}
+      href={headingFont}
       as="font"
       type="font/woff2"
       crossorigin

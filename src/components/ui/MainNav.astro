@@ -19,6 +19,10 @@ import { NAV } from "../../lib/nav";
   .menu a {
     display: inline-block;
     overflow: hidden;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
     color: var(--color-muted);
     text-decoration: none;
   }
@@ -26,6 +30,7 @@ import { NAV } from "../../lib/nav";
   .menu span {
     position: relative;
     display: block;
+    line-height: 2.75rem;
     transition: transform var(--duration) ease;
   }
   .menu span::after {
