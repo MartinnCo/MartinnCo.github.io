@@ -16,7 +16,7 @@
   box-shadow: 0 1.5rem 4rem #00000052;
   color: var(--color-ink);
   overflow: hidden;
-  transition: translate 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: translate 380ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .assistant[open] {
   display: flex;
@@ -26,7 +26,7 @@
 .assistant::backdrop {
   background: #0b0a0f66;
   opacity: 0;
-  transition: opacity 280ms;
+  transition: opacity 250ms;
 }
 .assistant[open]::backdrop {
   opacity: 1;
@@ -375,6 +375,8 @@
 /* After the phone rules, or their open position would win over these. */
 .assistant.closing {
   translate: var(--closed);
+  /* lib/assistant.ts shortens this after a fast swipe. */
+  transition: translate var(--close-time, 320ms) cubic-bezier(0.4, 0, 1, 1);
 }
 .assistant.closing::backdrop {
   opacity: 0;

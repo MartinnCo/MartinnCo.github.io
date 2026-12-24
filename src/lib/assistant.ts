@@ -19,7 +19,13 @@ const RETRY_DELAY_MS = 800;
 const CLOSE_LIMIT_MS = 500;
 const FOLLOW_UPS = 3;
 const COUNT_FROM = 250;
-const DRAG_TO_CLOSE_PX = 120;
+/** Letting go past this share of the panel's height closes it. */
+const DRAG_TO_CLOSE = 0.25;
+/** So does a swipe faster than this, in px per ms. */
+const FLICK_SPEED = 0.5;
+/** Only the last part of a drag counts for its speed. */
+const FLICK_WINDOW_MS = 100;
+const CLOSE_MS = { min: 120, max: 320 };
 
 /** Keeps the link on this site, whatever host the reply names. */
 function localPath(url: string) {
@@ -203,6 +209,7 @@ export function startAssistant(dialog: HTMLDialogElement) {
     await Promise.race([Promise.allSettled(slide), wait(CLOSE_LIMIT_MS)]);
     dialog.close();
     dialog.classList.remove("closing");
+    dialog.style.removeProperty("--close-time");
   }
 
   dialog.addEventListener("cancel", (event) => {
@@ -227,16 +234,20 @@ export function startAssistant(dialog: HTMLDialogElement) {
 
   const handle = find<HTMLElement>("[data-drag]");
   let startY: number | undefined;
+  let moves: { y: number; at: number }[] = [];
   handle.addEventListener("pointerdown", (event) => {
     if ((event.target as Element).closest("button")) return;
     if (!matchMedia("(max-width: 760px)").matches) return;
     startY = event.clientY;
+    moves = [{ y: event.clientY, at: event.timeStamp }];
     handle.setPointerCapture(event.pointerId);
     dialog.style.transition = "none";
   });
   handle.addEventListener("pointermove", (event) => {
     if (startY === undefined) return;
     const drag = Math.max(0, event.clientY - startY);
+    moves = moves.filter(({ at }) => event.timeStamp - at < FLICK_WINDOW_MS);
+    moves.push({ y: event.clientY, at: event.timeStamp });
     dialog.style.setProperty("--drag", `${drag}px`);
   });
   const release = (event: PointerEvent) => {
@@ -244,7 +255,18 @@ export function startAssistant(dialog: HTMLDialogElement) {
     const drag = event.type === "pointerup" ? event.clientY - startY : 0;
     startY = undefined;
     dialog.style.transition = "";
-    if (drag > DRAG_TO_CLOSE_PX) void close();
+    const [first] = moves;
+    const speed = first
+      ? (event.clientY - first.y) / Math.max(event.timeStamp - first.at, 1)
+      : 0;
+    const height = dialog.offsetHeight;
+    if (drag > height * DRAG_TO_CLOSE || (drag > 0 && speed > FLICK_SPEED)) {
+      // The panel goes on at the finger's speed.
+      const time = (height - drag) / Math.max(speed, 0.01);
+      const ms = Math.min(CLOSE_MS.max, Math.max(CLOSE_MS.min, time));
+      dialog.style.setProperty("--close-time", `${ms}ms`);
+      void close();
+    }
     dialog.style.removeProperty("--drag");
   };
   handle.addEventListener("pointerup", release);
