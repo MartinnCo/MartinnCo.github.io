@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import About from "../components/sections/About.astro";
+import Certifications from "../components/sections/Certifications.astro";
 import Contact from "../components/sections/Contact.astro";
 import Experience from "../components/sections/Experience.astro";
 import Hero from "../components/sections/Hero.astro";
@@ -17,6 +18,7 @@ const profile = await getProfile();
     <StatsStrip stats={profile.stats} />
     <Experience />
     <Projects />
+    <Certifications />
     <About about={profile.about} />
     <Contact profile={profile} />
   </main>

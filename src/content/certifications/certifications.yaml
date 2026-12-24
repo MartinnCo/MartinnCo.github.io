@@ -1,0 +1,35 @@
+- id: sql-advanced
+  name: "SQL (Advanced)"
+  issuer: "HackerRank"
+  icon: hackerrank
+  order: 1
+- id: google-data-analytics
+  name: "Google Data Analytics"
+  issuer: "Google · Coursera"
+  icon: google
+  order: 2
+- id: google-business-intelligence
+  name: "Google Business Intelligence"
+  issuer: "Google · Coursera"
+  icon: google
+  order: 3
+- id: microsoft-data-analyst-associate
+  name: "Microsoft Certified: Data Analyst Associate"
+  issuer: "Microsoft"
+  mark: "MS"
+  order: 4
+- id: tryhackme-jr-penetration-tester
+  name: "Jr Penetration Tester (legacy)"
+  issuer: "TryHackMe"
+  icon: tryhackme
+  order: 5
+- id: hackthebox-penetration-tester
+  name: "Penetration Tester"
+  issuer: "Hack The Box"
+  icon: hackthebox
+  order: 6
+- id: ielts
+  name: "IELTS"
+  issuer: "IDP"
+  mark: "IDP"
+  order: 7

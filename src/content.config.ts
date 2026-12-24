@@ -1,6 +1,7 @@
 import { defineCollection, type SchemaContext } from "astro:content";
 import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { BRAND_ICONS, type BrandIconName } from "./lib/icons";
 
 const optionalUrl = z.url().or(z.literal(""));
 
@@ -80,6 +81,26 @@ const learning = defineCollection({
   }),
 });
 
+const certifications = defineCollection({
+  loader: file("./src/content/certifications/certifications.yaml"),
+  schema: z
+    .object({
+      name: z.string(),
+      issuer: z.string(),
+      icon: z
+        .enum(Object.keys(BRAND_ICONS) as [BrandIconName, ...BrandIconName[]])
+        .optional(),
+      // Short text tile for issuers without a Simple Icons logo.
+      mark: z.string().max(3).optional(),
+      year: z.number().int().optional(),
+      credentialUrl: z.url().optional(),
+      order: z.number().int(),
+    })
+    .refine((c) => (c.icon === undefined) !== (c.mark === undefined), {
+      message: "A certification needs exactly one of icon or mark",
+    }),
+});
+
 const site = defineCollection({
   loader: file("./src/content/site/profile.yaml"),
   schema: z.object({
@@ -111,5 +132,6 @@ export const collections = {
   experience,
   projects,
   learning,
+  certifications,
   site,
 };

@@ -1,0 +1,93 @@
+---
+import { getCollection } from "astro:content";
+import BrandIcon from "../ui/BrandIcon.astro";
+import SectionHeading from "../ui/SectionHeading.astro";
+
+const certifications = (await getCollection("certifications")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<section class="section" aria-labelledby="certifications">
+  <SectionHeading id="certifications" lead="Certifications." />
+  <ul class="cards">
+    {certifications.map(({ data }) => (
+      <li class="card">
+        <span class="tile" aria-hidden="true">
+          {data.icon ? <BrandIcon name={data.icon} /> : data.mark}
+        </span>
+        <div>
+          <h3>{data.name}</h3>
+          <p>{[data.issuer, data.year].filter(Boolean).join(" · ")}</p>
+          {data.credentialUrl && (
+            <a href={data.credentialUrl} target="_blank" rel="noopener">
+              Verify ↗
+              <span class="sr-only">{data.name} (opens in a new tab)</span>
+            </a>
+          )}
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .cards {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+    gap: var(--space-2);
+  }
+  .card {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-2);
+    border: 1px solid var(--color-line);
+    border-radius: calc(var(--radius) * 2);
+    background: var(--color-surface);
+  }
+  .tile {
+    flex: none;
+    display: grid;
+    place-items: center;
+    inline-size: 3rem;
+    block-size: 3rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    font-family: var(--font-mono);
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+  h3 {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 650;
+    line-height: 1.25;
+  }
+  p {
+    margin: 0.25rem 0 0;
+    font-size: 0.9375rem;
+    color: var(--color-muted);
+  }
+  a {
+    display: inline-block;
+    margin-block-start: var(--space-1);
+    font-size: 0.9375rem;
+    color: var(--color-accent);
+    text-underline-offset: 0.2em;
+  }
+  /* The link covers the whole card. */
+  a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .card:has(a:hover) {
+    border-color: var(--color-accent-2);
+  }
+</style>
