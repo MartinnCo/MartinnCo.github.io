@@ -7,6 +7,7 @@ import "@fontsource-variable/jetbrains-mono/wght.css";
 import displayFont from "@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url";
 import "../styles/global.css";
 import FloatingMenu from "../components/ui/FloatingMenu.astro";
+import SiteFooter from "../components/ui/SiteFooter.astro";
 
 interface Props {
   title: string;
@@ -67,5 +68,6 @@ const ogImage = new URL("/og.png", Astro.site);
     </a>
     <FloatingMenu />
     <slot />
+    <SiteFooter />
   </body>
 </html>
