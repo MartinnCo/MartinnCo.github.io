@@ -16,6 +16,8 @@ const { id, lead, rest } = Astro.props;
 <style>
   .section-heading {
     margin: 0 0 var(--space-5);
+    /* Anchor jumps stop below the floating menu button. */
+    scroll-margin-block-start: 5rem;
     display: grid;
     font-size: clamp(2.75rem, 7vw, 6.5rem);
     font-weight: 700;

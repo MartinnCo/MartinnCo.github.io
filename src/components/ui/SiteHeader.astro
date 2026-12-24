@@ -26,6 +26,14 @@ const { name } = Astro.props;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-3);
+    transition:
+      opacity 200ms,
+      translate 200ms;
+  }
+  /* Scrolled down, the floating menu button replaces the header. */
+  :global([data-scrolled]) .site-header:not(:focus-within) {
+    opacity: 0;
+    translate: 0 -1rem;
   }
   .brand {
     font-weight: 650;
@@ -36,23 +44,13 @@ const { name } = Astro.props;
     align-items: center;
     gap: var(--space-3);
   }
-  /* Phones: brand and switch share the top row, the menu gets a full row below. */
+  /* Phones: the floating menu holds the links and the switch. Without JS the links stay. */
   @media (max-width: 760px) {
     .site-header {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      gap: var(--space-1) var(--space-2);
+      min-block-size: 3rem;
     }
-    .top {
-      display: contents;
-    }
-    .top > :global(.theme-toggle) {
-      grid-row: 1;
-      grid-column: 2;
-    }
-    .top > :global(.menu) {
-      grid-column: 1 / -1;
+    :global(.js) .top {
+      display: none;
     }
   }
 </style>
