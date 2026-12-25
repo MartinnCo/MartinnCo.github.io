@@ -36,6 +36,9 @@ import Logo from "./Logo.astro";
       // Safari does not focus a tapped button, so closing could not return here.
       opener.focus();
       dialog.showModal();
+      // On phones, Back closes the panel instead of leaving the page.
+      if (matchMedia("(max-width: 760px)").matches && !history.state?.assistant)
+        history.pushState({ assistant: true }, "");
       // On touch screens this would open the keyboard over the suggestions.
       if (matchMedia("(pointer: fine)").matches)
         dialog.querySelector("input")?.focus();

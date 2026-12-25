@@ -210,7 +210,18 @@ export function startAssistant(dialog: HTMLDialogElement) {
     dialog.close();
     dialog.classList.remove("closing");
     dialog.style.removeProperty("--close-time");
+    if (!history.state?.assistant) return;
+    // Closed without Back: drop the history entry that opening added.
+    const left = new Promise((resolve) =>
+      addEventListener("popstate", resolve, { once: true }),
+    );
+    history.back();
+    await left;
   }
+
+  addEventListener("popstate", () => {
+    if (dialog.open && !history.state?.assistant) void close();
+  });
 
   dialog.addEventListener("cancel", (event) => {
     event.preventDefault();
@@ -224,7 +235,15 @@ export function startAssistant(dialog: HTMLDialogElement) {
   dialog.addEventListener("click", (event) => {
     const target = event.target as Element;
     // A click on the dialog element itself is a click on the backdrop.
-    if (target === dialog || target.closest("[data-close]")) void close();
+    if (target === dialog || target.closest("[data-close]")) {
+      const link = target.closest<HTMLAnchorElement>("a[data-close]");
+      const newTab = event.ctrlKey || event.metaKey || event.shiftKey;
+      if (link && !newTab && history.state?.assistant) {
+        // Follow the link only after the extra history entry is gone.
+        event.preventDefault();
+        void close().then(() => location.assign(link.href));
+      } else void close();
+    }
     const button = target.closest<HTMLElement>("[data-ask]");
     if (!button) return;
     // The button is about to be removed, so focus moves first.
