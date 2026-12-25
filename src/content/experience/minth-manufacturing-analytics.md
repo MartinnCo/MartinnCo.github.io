@@ -1,7 +1,7 @@
 ---
 cover: ../../assets/diagrams/minth-manufacturing-analytics-light.svg
 coverDark: ../../assets/diagrams/minth-manufacturing-analytics-dark.svg
-coverAlt: "Data flow: Plex ERP data for sales, purchasing, production, inventory and finance pulled by automated SQL extraction into a Power BI production dashboard measuring efficiency for about 20 work centers, a finance dashboard with purchase-order expense and shipment revenue by customer, and material usage analysis feeding the MRP plan."
+coverAlt: "Data flow: Plex ERP data for sales, purchasing, production, inventory and finance pulled by automated SQL extraction into a Power BI production dashboard measuring efficiency for about 20 work centres, a finance dashboard with purchase-order expense and shipment revenue by customer, and material usage analysis feeding the MRP plan."
 title: "Business Analyst · Minth Tennessee International"
 summary: "Production and finance dashboards in Power BI, with KPIs and SQL agreed with stakeholders."
 role: "Business Analyst"
