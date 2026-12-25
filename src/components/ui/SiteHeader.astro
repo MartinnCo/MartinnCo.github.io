@@ -52,6 +52,7 @@ const { cv } = await getProfile();
     display: inline-flex;
     align-items: center;
     gap: var(--space-1);
+    min-block-size: 2.75rem;
     line-height: 1.2;
     text-decoration: none;
     white-space: nowrap;
@@ -131,8 +132,12 @@ const { cv } = await getProfile();
       display: none;
     }
   }
-  /* Small screens: the section menu holds the links. Without JS they stay here. */
+  /* Small screens: the section menu holds the links. Without it they get a row of their own. */
   @media (max-width: 960px) {
+    .site-header :global(.menu) {
+      order: 1;
+      inline-size: 100%;
+    }
     :global(.js:has(.pill)) .site-header :global(.menu) {
       display: none;
     }

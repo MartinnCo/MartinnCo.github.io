@@ -136,6 +136,12 @@ const COLUMNS = [
   nav :is(a, button):hover {
     color: var(--color-accent);
   }
+  @media (pointer: coarse) {
+    nav :is(a, button) {
+      padding-block: 0.6875rem;
+      min-inline-size: 2.75rem;
+    }
+  }
   /* The assistant needs JavaScript. */
   :global(html:not(.js)) button {
     display: none;

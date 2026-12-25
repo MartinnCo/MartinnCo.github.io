@@ -29,7 +29,17 @@
       (matchMedia("(prefers-color-scheme: dark)").matches
         ? "dark"
         : "light")) === "dark";
-  const sync = () => button?.setAttribute("aria-checked", String(isDark()));
+  // Two tags in BaseLayout: the light colour, then the dark one.
+  const bars = [
+    ...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]'),
+  ];
+  const colors = bars.map((meta) => meta.content);
+  const sync = () => {
+    button?.setAttribute("aria-checked", String(isDark()));
+    // The browser's own bars follow the chosen theme, not only the system's.
+    if (root.dataset.theme)
+      for (const meta of bars) meta.content = colors[isDark() ? 1 : 0];
+  };
 
   sync();
   if (button) {
