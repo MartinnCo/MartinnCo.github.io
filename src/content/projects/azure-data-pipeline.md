@@ -10,7 +10,7 @@ cover: ../../assets/diagrams/azure-data-pipeline-light.svg
 coverDark: ../../assets/diagrams/azure-data-pipeline-dark.svg
 coverAlt: "Azure data pipeline: on-premises SQL Server copied by Data Factory into Data Lake Storage Gen2, Databricks notebooks transforming Bronze to Silver to Gold, Synapse SQL views and PySpark on Gold for Power BI, with Entra ID and Key Vault for security."
 featured: true
-order: 4
+order: 6
 ---
 
 - **Source:** restored the AdventureWorks sample on an on-premises SQL Server and created a login with read access for the pipeline.

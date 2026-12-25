@@ -8,11 +8,11 @@ stack: ["Power BI Desktop (PBIP, PBIR, TMDL)", "DAX", "Power Query", "Python (pa
 repo: "https://github.com/MartinnCo/powerbi-command-center"
 cover: ../../assets/projects/ecommerce-command-center/executive.png
 coverAlt: "Executive Command Center page: KPI cards for net revenue, gross margin, orders, on-time delivery and average order value, with charts of revenue and profit versus prior year, revenue by region, top categories and channel share."
-diagram:
-  image: ../../assets/diagrams/ecommerce-command-center-light.svg
-  imageDark: ../../assets/diagrams/ecommerce-command-center-dark.svg
-  alt: "Build flow: five CSV source tables (fact_orders, dim_date, dim_customer, dim_product, dim_region) modelled as a star schema, loaded into a Power BI semantic model with DAX measures and a three-page PBIR report, built with Claude Code through the Power BI Modeling MCP server and PBIR JSON."
-  caption: "How it was built"
+diagrams:
+  - image: ../../assets/diagrams/ecommerce-command-center-light.svg
+    imageDark: ../../assets/diagrams/ecommerce-command-center-dark.svg
+    alt: "Build flow: five CSV source tables (fact_orders, dim_date, dim_customer, dim_product, dim_region) modelled as a star schema, loaded into a Power BI semantic model with DAX measures and a three-page PBIR report, built with Claude Code through the Power BI Modeling MCP server and PBIR JSON."
+    caption: "How it was built"
 results:
   points:
     - "3 pages, 47 visuals and 28 DAX measures."
@@ -34,7 +34,7 @@ gallery:
     alt: "Logistics and SLA Performance page: KPI cards, an SLA gauge, average delivery hours versus target by hub, late and return rate by region, and weekly delivery hours versus target."
     caption: "Logistics & SLA Performance: are we delivering on time?"
 featured: true
-order: 3
+order: 5
 ---
 
 ## Problem

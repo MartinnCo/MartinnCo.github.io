@@ -15,7 +15,7 @@ const projects = (await getCollection("projects")).sort(
     label="05 / Selected work"
     title={["Projects"]}
   />
-  <div class="grid grid--5" data-each>
+  <div class="grid grid--4" data-each>
     {projects.map((project) => (
       <WorkCard
         title={project.data.card.title}

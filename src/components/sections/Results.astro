@@ -10,7 +10,7 @@ const { results } = Astro.props;
 
 <section class="results" aria-labelledby="results">
   <div class="prose">
-    <h2 id="results">Results</h2>
+    <h2 id="results">{results.heading}</h2>
     <ul>
       {results.points.map((point) => (
         <li>{point}</li>
@@ -34,7 +34,9 @@ const { results } = Astro.props;
     margin: 0;
     padding-block: var(--space-3);
     display: grid;
-    grid-template-columns: auto repeat(4, minmax(0, 1fr));
+    grid-template-columns: auto;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
     border-block: 1px solid var(--color-line);
     background: var(--color-surface);
   }
@@ -62,16 +64,17 @@ const { results } = Astro.props;
     margin: var(--space-2) 0 0;
     color: var(--color-muted);
   }
-  /* Phones: the revenue range gets its own row, the rest sit two by two. */
+  /* Phones: two by two; with an odd count the first gets its own row. */
   @media (max-width: 760px) {
     dl {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-flow: row;
       row-gap: var(--space-3);
     }
-    dl > div:first-child {
+    dl > div:first-child:nth-last-child(odd) {
       grid-column: 1 / -1;
     }
-    dl > div + div:nth-child(even) {
+    dl > div:nth-last-child(even) {
       border-inline-start: 0;
     }
   }

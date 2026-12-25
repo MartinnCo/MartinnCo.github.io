@@ -17,9 +17,12 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { data } = entry;
 const { Content, headings } = await render(entry);
+const [phoneShots = [], shots = []] = [true, false].map((tall) =>
+  data.gallery?.filter(({ image }) => image.height > image.width === tall),
+);
 const sections = [
   ...toSections(headings),
-  ...(data.results ? [{ id: "results", label: "Results" }] : []),
+  ...(data.results ? [{ id: "results", label: data.results.heading }] : []),
   ...(data.gallery ? [{ id: "gallery", label: "Gallery" }] : []),
 ];
 ---
@@ -30,6 +33,7 @@ const sections = [
   backHref="/#projects"
   facts={[
     { label: "Role", value: data.role },
+    { label: "Status", value: data.status },
     { label: "Period", value: data.period },
     { label: "Context", value: data.context },
   ]}
@@ -42,14 +46,17 @@ const sections = [
 >
   <Content />
   <Fragment slot="after">
-    {data.diagram && <Gallery items={[data.diagram]} />}
+    {data.diagrams?.map((diagram) => (
+      <Gallery items={[diagram]} />
+    ))}
     {data.results && <Results results={data.results} />}
     {data.gallery && (
       <section aria-labelledby="gallery">
         <div class="prose">
           <h2 id="gallery">Gallery</h2>
         </div>
-        <Gallery items={data.gallery} />
+        <Gallery items={shots} />
+        {phoneShots.length > 0 && <Gallery items={phoneShots} phones />}
       </section>
     )}
   </Fragment>

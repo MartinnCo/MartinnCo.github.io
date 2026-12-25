@@ -11,7 +11,7 @@ featured: true
 cover: ../../assets/diagrams/hanoi-geolakehouse-light.svg
 coverDark: ../../assets/diagrams/hanoi-geolakehouse-dark.svg
 coverAlt: "Planned flow: open data (Sentinel-2 and Dynamic World, WorldPop, SRTM, OpenStreetMap, land-use plan) aggregated onto H3 hexagons in Google Earth Engine, landed raw, loaded through PostGIS into Iceberg Bronze, Silver and Gold, turned into an H3 feature store in DuckDB, and modelled with LightGBM to map urban growth for 2030 and 2035 against the land-use plan."
-order: 5
+order: 7
 ---
 
 ## Question

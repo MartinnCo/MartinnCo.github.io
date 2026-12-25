@@ -11,7 +11,7 @@ featured: true
 cover: ../../assets/diagrams/procurement-spend-forecasting-light.svg
 coverDark: ../../assets/diagrams/procurement-spend-forecasting-dark.svg
 coverAlt: "Forecasting pipeline: purchase orders from two sites aggregated into daily spend, a scikit-learn feature pipeline with calendar, lag and rolling features, a time-based split, XGBoost compared with Random Forest, Gaussian Process, ARIMA and LSTM, GRU and RNN models, and evaluation with RMSE, MAE, R² and forecast-versus-actual variance."
-order: 1
+order: 3
 ---
 
 Part of [my work at SDI](/experience/sdi-procurement-analytics).

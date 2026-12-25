@@ -74,9 +74,10 @@ const projects = defineCollection({
       context: z.string().optional(),
       stack: z.array(z.string()),
       repo: optionalUrl,
-      diagram: figure(image).optional(),
+      diagrams: z.array(figure(image)).optional(),
       results: z
         .object({
+          heading: z.string().default("Results"),
           points: z.array(z.string()),
           statsTitle: z.string(),
           stats: z.array(z.object({ value: z.string(), label: z.string() })),

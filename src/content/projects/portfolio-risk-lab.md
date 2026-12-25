@@ -10,11 +10,11 @@ featured: false
 cover: ../../assets/projects/portfolio-risk-lab/report-light.png
 coverDark: ../../assets/projects/portfolio-risk-lab/report-dark.png
 coverAlt: "Top of the risk report, titled How much could this stock portfolio lose? Four cards show a 99% one-day VaR of 3.29%, a 99% 21-day VaR of 12.17%, a rise of 1.51 times if all correlations go to 0.8, and a fall of 35.5% in the 2020 COVID crash."
-diagram:
-  image: ../../assets/diagrams/portfolio-risk-lab-light.svg
-  imageDark: ../../assets/diagrams/portfolio-risk-lab-dark.svg
-  alt: "Data flow: daily prices for seven US stocks and SPY from yfinance, kept as append-only raw batches with a manifest, stored in Iceberg Bronze, Silver and Gold, used by a risk engine that estimates VaR and CVaR with historical, parametric and Monte Carlo methods, then backtested on 2,479 days with the Kupiec and Christoffersen tests, and summarised in a one-page HTML report."
-  caption: "How the data flows"
+diagrams:
+  - image: ../../assets/diagrams/portfolio-risk-lab-light.svg
+    imageDark: ../../assets/diagrams/portfolio-risk-lab-dark.svg
+    alt: "Data flow: daily prices for seven US stocks and SPY from yfinance, kept as append-only raw batches with a manifest, stored in Iceberg Bronze, Silver and Gold, used by a risk engine that estimates VaR and CVaR with historical, parametric and Monte Carlo methods, then backtested on 2,479 days with the Kupiec and Christoffersen tests, and summarised in a one-page HTML report."
+    caption: "How the data flows"
 results:
   points:
     - "No method passed all four backtests. That is the main finding, and the pass rule was fixed before the results were seen."
@@ -46,7 +46,7 @@ gallery:
     imageDark: ../../assets/projects/portfolio-risk-lab/risk-share-dark.png
     alt: "Bar chart of each stock's share of the parametric VaR: TSLA 33.8%, NVDA 22.7%, AAPL 14.8%, MSFT 13.2%, JPM 10.7%, PEP 3.3%, KO 1.6%."
     caption: "Risk share: equal money, unequal risk"
-order: 2
+order: 4
 ---
 
 ## Question
