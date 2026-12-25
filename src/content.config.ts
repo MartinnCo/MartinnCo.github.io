@@ -68,7 +68,7 @@ const projects = defineCollection({
       role: z.string().optional(),
       // Home page card: short title and label.
       card: z.object({ title: z.string(), label: z.string() }),
-      status: z.literal("In progress").optional(),
+      status: z.enum(["In progress", "Completed"]).optional(),
       stage: z.string().optional(),
       period: z.string(),
       context: z.string().optional(),
@@ -100,6 +100,14 @@ const learning = defineCollection({
     oneLine: z.string(),
     stack: z.array(z.string()),
     order: z.number().int(),
+  }),
+});
+
+const resume = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/resume" }),
+  schema: z.object({
+    title: z.string(),
+    updated: z.string(),
   }),
 });
 
@@ -142,8 +150,10 @@ const site = defineCollection({
           icon: hexIcon,
           count: z.number().int().nonnegative().optional(),
           suffix: z.string().optional(),
-          // Counted at build time: "work" is every experience and project entry.
-          countOf: z.enum(["companies", "work", "certifications"]).optional(),
+          // Counted at build time.
+          countOf: z
+            .enum(["companies", "projects", "certifications"])
+            .optional(),
           text: z.string().optional(),
           label: z.string(),
         })
@@ -188,6 +198,8 @@ const site = defineCollection({
     email: z.email(),
     linkedin: z.url(),
     github: z.url(),
+    // A PDF in public/.
+    cv: z.string().startsWith("/"),
   }),
 });
 
@@ -195,6 +207,7 @@ export const collections = {
   experience,
   projects,
   learning,
+  resume,
   certifications,
   site,
 };

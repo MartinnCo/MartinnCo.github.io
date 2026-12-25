@@ -22,10 +22,16 @@ export const NAV = SECTIONS.filter(({ id }) => !NOT_IN_NAV.includes(id)).map(
   ({ id, label }) => ({ href: `/#${id}`, label }),
 );
 
-/** Main headings of a Markdown page. "Key decision: why Python" becomes "Key decision". */
+/** Main headings of a Markdown page, cut to a menu label: "2. Data lakehouse, public body" becomes "Data lakehouse". */
 export const toSections = (
   headings: { depth: number; slug: string; text: string }[],
 ): PageSection[] =>
   headings
     .filter(({ depth }) => depth === 2)
-    .map(({ slug, text }) => ({ id: slug, label: text.split(":")[0] }));
+    .map(({ slug, text }) => ({
+      id: slug,
+      label: text
+        .replace(/^\d+\. /, "")
+        .split(/[:,(]/)[0]
+        .trim(),
+    }));

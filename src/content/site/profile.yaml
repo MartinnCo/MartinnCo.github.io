@@ -9,13 +9,13 @@
   stats:
     - { icon: clock, count: 4, suffix: "+", label: "years of experience" }
     - { icon: building, countOf: companies, label: "companies" }
-    - { icon: window, countOf: work, label: "work & personal projects" }
+    - { icon: window, countOf: projects, label: "projects" }
     - { icon: medal, countOf: certifications, label: "certifications" }
-    - { icon: cap, text: "B.S.", label: "Information Systems\u00A0·\u00A0BGSU" }
+    - { icon: cap, text: "BSc", label: "Information Systems\u00A0·\u00A0BGSU" }
   about:
     alias: "Martin"
     title: ["Data is not just numbers.", "It's how I *solve problems.*"]
-    bio: "For more than four years I've turned business questions into KPI definitions, data models and governance rules that engineers can build on, across a national government lakehouse, procurement and manufacturing. I hold a B.S. in Information Systems Management from Bowling Green State University, and from February 2027 I'll study for a Master of Data Science at the University of Waikato."
+    bio: "For four years I've turned business questions into KPI definitions, data models and data-quality rules that engineers can build on, across government, telecommunications, procurement and manufacturing. I lead a team of 10 business analysts at Viettel Solutions. I hold a BSc in Information Systems Management from Bowling Green State University (GPA 3.83, Dean's List for five semesters), and from February 2027 I'll study for a Master of Data Science at the University of Waikato."
     principles:
       - icon: list
         title: "Business-first questions"
@@ -33,12 +33,12 @@
   services:
     - title: "Business & data analysis"
       text: "Requirements, KPI definitions and acceptance criteria for data platforms."
-      href: "/experience/enterprise-lakehouse#my-role"
+      href: "/experience/enterprise-lakehouse"
     - title: "Data modelling & governance"
-      text: "Lakehouse layers, master data, data-quality rules and metadata."
-      href: "/experience/enterprise-lakehouse#data-quality"
+      text: "Star schemas, medallion layers, master data, data quality, metadata and lineage."
+      href: "/experience/enterprise-lakehouse#1-data-warehouse-and-master-data-platform-government-ministry"
     - title: "BI & dashboards"
-      text: "Power BI and Superset dashboards with DAX measures people act on."
+      text: "Power BI, Tableau and Superset dashboards with DAX measures people act on."
       href: "/projects/ecommerce-command-center"
     - title: "Python & analytics"
       text: "Pipelines, forecasting and risk models in Python."
@@ -49,30 +49,42 @@
         - { name: "SQL", mark: "SQL" }
         - { name: "Power BI", mark: "BI" }
         - { name: "DAX", mark: "Σ" }
+        - { name: "Tableau", mark: "TB" }
         - { name: "Superset", icon: superset }
         - { name: "Requirements & KPIs", mark: "◇" }
+        - { name: "UML", mark: "UML" }
     - group: "Data engineering"
       items:
         - { name: "Kafka", icon: kafka }
+        - { name: "Debezium", mark: "DZ" }
+        - { name: "Spark", icon: spark }
         - { name: "Airflow", icon: airflow }
         - { name: "Apache Iceberg", mark: "❄\uFE0E" }
+        - { name: "Trino", mark: "TR" }
+        - { name: "StarRocks", mark: "SR" }
+        - { name: "NiFi", mark: "NF" }
         - { name: "PostgreSQL", icon: postgresql }
+        - { name: "SQL Server", mark: "SS" }
         - { name: "Databricks", icon: databricks }
-        - { name: "Spark", icon: spark }
-        - { name: "DuckDB", icon: duckdb }
+        - { name: "OpenMetadata", mark: "OM" }
     - group: "Python & ML"
       items:
         - { name: "Python", icon: python }
         - { name: "pandas", icon: pandas }
-        - { name: "NumPy", icon: numpy }
         - { name: "scikit-learn", icon: scikitlearn }
+        - { name: "TensorFlow", mark: "TF" }
         - { name: "XGBoost", mark: "XG" }
+        - { name: "R", mark: "R" }
         - { name: "Monte Carlo", mark: "∿" }
     - group: "Tools"
       items:
         - { name: "Git", icon: git }
-        - { name: "GitHub", icon: github }
-        - { name: "Jupyter", icon: jupyter }
+        - { name: "Docker", mark: "DK" }
+        - { name: "Kubernetes", mark: "K8s" }
+        - { name: "Figma", mark: "FG" }
+        - { name: "SAP", mark: "SAP" }
+        - { name: "Plex ERP", mark: "PX" }
+        - { name: "Coupa", mark: "CP" }
         - { name: "Claude Code", icon: claude }
   process:
     - title: "Discover"
@@ -93,3 +105,4 @@
   email: "huydcjobs@gmail.com"
   linkedin: "https://www.linkedin.com/in/huy-c-36952316b/"
   github: "https://github.com/MartinnCo"
+  cv: "/Huy-Co-CV.pdf"

@@ -10,10 +10,9 @@ const { stats } = Astro.props;
 
 const sizeOf = async (name: "experience" | "projects" | "certifications") =>
   (await getCollection(name)).length;
-const companies = await sizeOf("experience");
 const totals = {
-  companies,
-  work: companies + (await sizeOf("projects")),
+  companies: await sizeOf("experience"),
+  projects: await sizeOf("projects"),
   certifications: await sizeOf("certifications"),
 };
 const cells = stats.map(

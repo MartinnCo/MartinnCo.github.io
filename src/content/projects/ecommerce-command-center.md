@@ -1,7 +1,8 @@
 ---
 title: "E-Commerce & Smart Logistics Command Center"
-card: { title: "E-Commerce & Smart Logistics Command Center", label: "Power BI" }
+card: { title: "E-Commerce & Smart Logistics Command Center", label: "Completed · May 2026" }
 summary: "A three-page Power BI dashboard for a fictional Vietnamese e-commerce and logistics business, built end to end on synthetic data."
+status: "Completed"
 period: "May 2026"
 context: "Personal project · synthetic data"
 stack: ["Power BI Desktop (PBIP, PBIR, TMDL)", "DAX", "Power Query", "Python (pandas, numpy)", "Power BI Modeling MCP", "Claude", "Git"]
