@@ -54,6 +54,8 @@ const { sections } = Astro.props;
 
   if (sheet && current && intro) {
     const sync = () => {
+      // The keyboard of the assistant resizes the page behind it.
+      if (document.querySelector("dialog[open]")) return;
       root.toggleAttribute(
         "data-scrolled",
         scrollY > intro.offsetHeight * PAST_INTRO,

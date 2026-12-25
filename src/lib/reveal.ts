@@ -14,6 +14,13 @@ const VISIBLE_SHARE = 0.15;
 export function revealOnScroll() {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+  // The on-screen keyboard shrinks the page behind the assistant. Nothing hides
+  // then, nor after closing until the page scrolls, so the page comes back as it was.
+  let still = false;
+  const closed = () => !document.querySelector("dialog[open]");
+  document.addEventListener("close", () => (still = true), true);
+  addEventListener("scroll", () => (still &&= !closed()), { passive: true });
+
   const observer = new IntersectionObserver(
     (entries) => {
       let order = 0;
@@ -21,6 +28,7 @@ export function revealOnScroll() {
         const el = entry.target as HTMLElement;
         // Hidden only once fully off screen, so nothing disappears in sight.
         if (!entry.isIntersecting) {
+          if (still || !closed()) continue;
           el.classList.remove("reveal-in");
           el.classList.add("reveal-wait");
           continue;

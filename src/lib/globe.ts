@@ -165,7 +165,7 @@ export function startGlobe(canvas: HTMLCanvasElement) {
   const frame = (now: number) => {
     if (!visible) return;
     requestAnimationFrame(frame);
-    if (now - last < FRAME_MS) return;
+    if (now - last < FRAME_MS || document.querySelector("dialog[open]")) return;
     angle += (Math.min(now - last, 100) / 1000) * RADIANS_PER_SECOND;
     last = now;
     draw();
