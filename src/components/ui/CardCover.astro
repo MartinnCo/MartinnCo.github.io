@@ -73,18 +73,17 @@ const images = cover
     display: block;
     inline-size: 100%;
     block-size: auto;
+    background: var(--color-surface);
+  }
+  /* Linked images keep the ratio of their width and height attributes, so their
+     space is reserved before they load; even "auto" here would cancel that. */
+  .cover:not(.cover-link .cover) {
     aspect-ratio: 16 / 10;
     object-fit: contain;
-    background: var(--color-surface);
     border-block-end: 1px solid var(--color-line);
   }
   .cover-link {
     display: block;
-  }
-  /* Framed on detail pages: keep the image's own ratio, the frame draws the edge. */
-  .cover-link .cover {
-    aspect-ratio: auto;
-    border: 0;
   }
   /* The frame around the cover clips overflow, so draw the focus ring inside. */
   .cover-link:focus-visible {
