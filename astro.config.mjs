@@ -40,4 +40,7 @@ const noHtmlComments = {
 export default defineConfig({
   site: "https://martinnco.github.io",
   integrations: [noHtmlComments],
+  redirects: {
+    "/projects/hanoi-geolakehouse": "/projects/auckland-geolakehouse",
+  },
 });

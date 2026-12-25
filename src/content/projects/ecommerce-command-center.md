@@ -35,7 +35,7 @@ gallery:
     alt: "Logistics and SLA Performance page: KPI cards, an SLA gauge, average delivery hours versus target by hub, late and return rate by region, and weekly delivery hours versus target."
     caption: "Logistics & SLA Performance: are we delivering on time?"
 featured: true
-order: 5
+order: 6
 ---
 
 ## Problem
