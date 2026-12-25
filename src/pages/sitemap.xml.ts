@@ -8,6 +8,7 @@ export const GET: APIRoute = async ({ site }) => {
   const projects = await getCollection("projects", hasDetailPage);
   const paths = [
     "/",
+    "/resume/",
     ...experience.map((entry) => `/experience/${entry.id}/`),
     ...projects.map((entry) => `/projects/${entry.id}/`),
   ];

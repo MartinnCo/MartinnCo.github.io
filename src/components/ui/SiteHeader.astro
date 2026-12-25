@@ -1,4 +1,5 @@
 ---
+import { getProfile } from "../../lib/profile";
 import Logo from "./Logo.astro";
 import MainNav from "./MainNav.astro";
 import ThemeToggle from "./ThemeToggle.astro";
@@ -9,6 +10,7 @@ interface Props {
 }
 
 const { name, role } = Astro.props;
+const { cv } = await getProfile();
 ---
 
 <div class="site-header">
@@ -22,6 +24,12 @@ const { name, role } = Astro.props;
   <MainNav />
   <div class="side">
     <ThemeToggle />
+    <a class="button cv" href={cv} download aria-label="Download CV">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 4v11m-5-5 5 5 5-5M5 20h14"></path>
+      </svg>
+      <span>Download CV</span>
+    </a>
     <a class="button talk" href="/#contact">
       Let's talk →
     </a>
@@ -71,6 +79,20 @@ const { name, role } = Astro.props;
     align-items: center;
     gap: 0.875rem;
   }
+  .cv {
+    gap: var(--space-1);
+    padding-inline: var(--space-2);
+    border-radius: 999px;
+  }
+  .cv svg {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
   .talk {
     border-color: var(--color-accent);
     border-radius: 999px;
@@ -84,7 +106,27 @@ const { name, role } = Astro.props;
       display: none;
     }
   }
-  @media (max-width: 359px) {
+  /* No room for the text next to the links; the icon keeps its label for screen readers. */
+  @media (max-width: 1300px) {
+    .cv {
+      justify-content: center;
+      inline-size: 2.875rem;
+      padding: 0;
+    }
+    .cv span {
+      display: none;
+    }
+  }
+  @media (max-width: 760px) {
+    .site-header,
+    .side {
+      gap: var(--space-1);
+    }
+    .role {
+      letter-spacing: 0;
+    }
+  }
+  @media (max-width: 374px) {
     .role {
       display: none;
     }

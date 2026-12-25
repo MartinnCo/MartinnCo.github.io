@@ -8,7 +8,7 @@ interface Props {
 }
 
 const { profile } = Astro.props;
-const { contact, email, linkedin, github } = profile;
+const { contact, email, linkedin, github, cv } = profile;
 ---
 
 <section class="section" aria-labelledby="contact">
@@ -31,6 +31,9 @@ const { contact, email, linkedin, github } = profile;
           <a href={github}>GitHub</a>
         </li>
       </ul>
+      <a class="button" href={cv} download>
+        Download CV (PDF)
+      </a>
     </div>
     <ContactForm email={email} />
   </div>
@@ -69,7 +72,10 @@ const { contact, email, linkedin, github } = profile;
     flex-wrap: wrap;
     column-gap: var(--space-3);
   }
-  a {
+  .button {
+    margin-block-start: var(--space-2);
+  }
+  li a {
     display: inline-flex;
     align-items: center;
     min-block-size: 2.75rem;
@@ -79,7 +85,7 @@ const { contact, email, linkedin, github } = profile;
     text-decoration-color: var(--color-line);
     transition: color var(--duration);
   }
-  a:hover {
+  li a:hover {
     color: var(--color-accent);
   }
   @media (max-width: 1240px) {
