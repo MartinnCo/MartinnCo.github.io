@@ -6,7 +6,7 @@
 - id: google-data-analytics
   name: "Google Data Analytics"
   issuer: "Google · Coursera"
-  logo: ../../assets/logos/cert-google-data-analytics.png
+  logo: ../../assets/logos/cert-google-bi.png
   order: 2
 - id: google-business-intelligence
   name: "Google Business Intelligence"
