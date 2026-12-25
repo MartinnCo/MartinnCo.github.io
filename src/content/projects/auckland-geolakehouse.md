@@ -18,7 +18,7 @@ results:
     - "Of 367 cells that became urban between 2017 and 2023, 150 are mainly in residential zones and 93 mainly in rural zones."
     - "44% of the new urban cells have at least a tenth of their area in a flood plain, against 35% of all land cells."
     - "Only 13% of the new urban cells are within 2 km of a railway station, against 39% of the cells that were already urban in 2017."
-  statsTitle: "Key numbers, test period 2020 to 2023:"
+  statsTitle: "Key numbers (accuracy measured on 2020 to 2023):"
   stats:
     - { value: "0.277", label: "Average precision, LightGBM (logistic 0.122)" }
     - { value: "58%", label: "New urban cells found in the top 555" }
@@ -56,4 +56,4 @@ I set the questions, the study area, the label rule and the test periods, made t
 
 ## What comes next
 
-Running the same pipeline on Spark, Sedona and Trino, and a transfer test in Hamilton, New Zealand.
+Running the same pipeline on Spark, Sedona and Trino, and a transfer test in another city.
