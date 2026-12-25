@@ -5,10 +5,11 @@ summary: "Where will Auckland build next, and does that match the plan? A geospa
 status: "Completed"
 stage: "Version 1"
 period: "Nov – Dec 2026"
+start: "2026-11"
+end: "2026-12"
 context: "Personal project · open data"
 stack: ["PostGIS", "Apache Iceberg (PyIceberg)", "DuckDB", "H3", "GeoPandas", "Google Earth Engine", "LightGBM", "scikit-learn", "Python (uv)"]
 repo: "https://github.com/MartinnCo/auckland-geolakehouse"
-featured: true
 cover: ../../assets/diagrams/auckland-geolakehouse-light.svg
 coverDark: ../../assets/diagrams/auckland-geolakehouse-dark.svg
 coverAlt: "Open data for mainland Auckland: Dynamic World land cover and NASADEM terrain, aggregated onto an H3 hexagon grid in Google Earth Engine, plus Auckland Unitary Plan zones, Auckland Council flood plains and OpenStreetMap railway stations. Files land in a raw zone, vector layers load into a PostGIS source schema, and data moves through Apache Iceberg Bronze, Silver and Gold tables into an H3 feature store queried with DuckDB. LightGBM, compared with a logistic regression and a simple built-share rule and tested on a later period, forecasts urban growth for 2030 and 2035, compared with plan zones, flood plains and rail access."
@@ -29,7 +30,6 @@ gallery:
   - image: ../../assets/projects/auckland-geolakehouse/growth-map.png
     alt: "Two maps of mainland Auckland on H3 hexagons. Left: cells already urban in 2017 in grey and new urban cells from 2017 to 2023 in red, spread around the edges of the city, most in the south and north-west. Right: the chance that a cell becomes urban by 2035, highest in the south around the existing edge."
     caption: "Observed growth 2017 to 2023, and the forecast to 2035"
-order: 5
 ---
 
 ## Question

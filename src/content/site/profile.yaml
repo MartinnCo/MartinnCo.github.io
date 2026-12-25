@@ -33,10 +33,10 @@
   services:
     - title: "Business & data analysis"
       text: "Requirements, KPI definitions and acceptance criteria for data platforms."
-      href: "/experience/enterprise-lakehouse"
+      href: "/projects/public-sector-lakehouse"
     - title: "Data modelling & governance"
       text: "Star schemas, medallion layers, master data, data quality, metadata and lineage."
-      href: "/experience/enterprise-lakehouse#1-data-warehouse-and-master-data-platform-government-ministry"
+      href: "/projects/ministry-data-platform"
     - title: "BI & dashboards"
       text: "Power BI, Tableau and Superset dashboards with DAX measures people act on."
       href: "/projects/ecommerce-command-center"
@@ -45,6 +45,7 @@
       href: "/projects/portfolio-risk-lab"
   skills:
     - group: "Analysis & BI"
+      example: { label: "Procurement reporting", href: "/projects/procurement-reporting" }
       items:
         - { name: "SQL", mark: "SQL" }
         - { name: "Power BI", mark: "BI" }
@@ -54,6 +55,7 @@
         - { name: "Requirements & KPIs", mark: "◇" }
         - { name: "UML", mark: "UML" }
     - group: "Data engineering"
+      example: { label: "Ministry data platform", href: "/projects/ministry-data-platform" }
       items:
         - { name: "Kafka", icon: kafka }
         - { name: "Debezium", mark: "DZ" }
@@ -68,6 +70,7 @@
         - { name: "Databricks", icon: databricks }
         - { name: "OpenMetadata", mark: "OM" }
     - group: "Python & ML"
+      example: { label: "Spend forecasting", href: "/projects/procurement-spend-forecasting" }
       items:
         - { name: "Python", icon: python }
         - { name: "pandas", icon: pandas }
@@ -77,6 +80,7 @@
         - { name: "R", mark: "R" }
         - { name: "Monte Carlo", mark: "∿" }
     - group: "Tools"
+      example: { label: "Semantic Studio", href: "/projects/semantic-studio" }
       items:
         - { name: "Git", icon: git }
         - { name: "Docker", mark: "DK" }

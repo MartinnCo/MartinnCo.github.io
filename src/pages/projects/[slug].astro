@@ -1,5 +1,5 @@
 ---
-import { getCollection, render } from "astro:content";
+import { getCollection, getEntry, render } from "astro:content";
 import Results from "../../components/sections/Results.astro";
 import Gallery from "../../components/ui/Gallery.astro";
 import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
@@ -16,7 +16,8 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { data } = entry;
-const { Content, headings } = await render(entry);
+const employer = data.employer && (await getEntry(data.employer));
+const { headings } = await render(entry);
 const [phoneShots = [], shots = []] = [true, false].map((tall) =>
   data.gallery?.filter(({ image }) => image.height > image.width === tall),
 );
@@ -33,23 +34,29 @@ const sections = [
   backHref="/#projects"
   facts={[
     { label: "Role", value: data.role },
+    {
+      label: "Part of my work at",
+      value: employer?.data.card.company,
+      href: `/experience/${employer?.id}`,
+    },
     { label: "Status", value: data.status },
     { label: "Period", value: data.period },
     { label: "Context", value: data.context },
   ]}
+  glance={data.glance}
   stack={data.stack}
   cover={data.cover}
   coverDark={data.coverDark}
   coverAlt={data.coverAlt}
   repo={data.repo}
+  html={entry.rendered?.html}
   sections={sections}
 >
-  <Content />
+  {data.results && <Results results={data.results} />}
   <Fragment slot="after">
     {data.diagrams?.map((diagram) => (
       <Gallery items={[diagram]} />
     ))}
-    {data.results && <Results results={data.results} />}
     {data.gallery && (
       <section aria-labelledby="gallery">
         <div class="prose">

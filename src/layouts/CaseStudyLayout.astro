@@ -13,13 +13,16 @@ interface Props {
   summary: string;
   backHref: string;
   /** Facts without a value are left out. */
-  facts: { label: string; value?: string }[];
+  facts: { label: string; value?: string; href?: string }[];
+  glance: { value: string; label: string }[];
   stack: string[];
   cover?: ImageMetadata;
   coverDark?: ImageMetadata;
   coverAlt?: string;
   repo?: string;
   sections: PageSection[];
+  /** Rendered Markdown; each main heading starts a band of its own. */
+  html?: string;
 }
 
 const {
@@ -27,13 +30,16 @@ const {
   summary,
   backHref,
   facts,
+  glance,
   stack,
   cover,
   coverDark,
   coverAlt,
   repo,
   sections,
+  html = "",
 } = Astro.props;
+const bands = html.split(/(?=<h2)/).filter((part) => part.trim());
 const profile = await getProfile();
 ---
 
@@ -51,44 +57,62 @@ const profile = await getProfile();
     </a>
     <h1>{title}</h1>
     <p class="summary">{summary}</p>
-    <dl class="facts">
-      {facts
-        .filter((fact) => fact.value)
-        .map((fact) => (
-          <div>
-            <dt>{fact.label}</dt>
-            <dd>{fact.value}</dd>
-          </div>
-        ))}
-    </dl>
     {repo && (
       <div class="button-row">
         <RepoLink href={repo} />
       </div>
     )}
-    <ul class="stack" aria-label="Tools">
-      {stack.map((item) => (
-        <li>{item}</li>
-      ))}
-    </ul>
-    <div class="cover frame">
-      <CardCover
-        cover={cover}
-        coverDark={coverDark}
-        coverAlt={coverAlt}
-        sizes="(max-width: 1440px) 100vw, 90rem"
-        widths={[800, 1200, 1920]}
-        linked
-        loading="eager"
-      />
-    </div>
+    <dl class="facts">
+      {facts
+        .filter((fact) => fact.value)
+        .map(({ label, value, href }) => (
+          <div>
+            <dt>{label}</dt>
+            <dd>{href ? <a href={href}>{value}</a> : value}</dd>
+          </div>
+        ))}
+    </dl>
+    {glance.length > 0 && (
+      <dl class="glance">
+        {glance.map(({ value, label }) => (
+          <div>
+            <dt>{label}</dt>
+            <dd class="stat-value">{value}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
     {cover && (
-      <p class="cover-hint" aria-hidden="true">
-        Tap to view full size
-      </p>
+      <>
+        <div class="cover frame">
+          <CardCover
+            cover={cover}
+            coverDark={coverDark}
+            coverAlt={coverAlt}
+            sizes="(max-width: 1440px) 100vw, 90rem"
+            widths={[800, 1200, 1920]}
+            linked
+            loading="eager"
+          />
+        </div>
+        <p class="cover-hint" aria-hidden="true">
+          Tap to view full size
+        </p>
+      </>
     )}
     <article class="prose">
+      {bands.map((band) => (
+        <section class="band" set:html={band} />
+      ))}
       <slot />
+      <section class="band">
+        <h2>Tools</h2>
+        <ul class="stack">
+          {stack.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </section>
     </article>
     <slot name="after" />
     <aside class="next" aria-labelledby="next-heading">
@@ -104,9 +128,8 @@ const profile = await getProfile();
   .page-header {
     padding: var(--space-page) var(--gutter) 0;
   }
-  /* Images use the full width; .prose keeps its own line length. */
   .case {
-    padding: var(--space-5) var(--gutter-end) 0 var(--gutter);
+    padding: var(--space-5) var(--gutter) 0;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-3);
@@ -138,21 +161,52 @@ const profile = await getProfile();
     font-size: clamp(1.125rem, 1.6vw, 1.375rem);
     color: var(--color-muted);
   }
+  dl {
+    margin: 0;
+  }
+  dt {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    color: var(--color-muted);
+  }
+  dd {
+    margin: 0;
+  }
   .facts {
-    margin: var(--space-2) 0 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-    gap: var(--space-2);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: var(--space-2) var(--space-3);
+    margin-block-start: var(--space-2);
     padding-block: var(--space-3);
     border-block: 1px solid var(--color-line);
   }
-  .facts dt {
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    color: var(--color-muted);
+  .facts a {
+    color: var(--color-accent);
+    text-underline-offset: 0.2em;
   }
-  .facts dd {
-    margin: 0;
+  /* One panel with thin lines between the figures. */
+  .glance {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1px;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: calc(var(--radius) * 2);
+    background: var(--color-line);
+  }
+  .glance > div {
+    flex: 1 1 9.5rem;
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: var(--space-1);
+    padding: var(--space-3);
+    background: var(--color-bg);
+  }
+  .glance dd {
+    inline-size: fit-content;
+    font-size: clamp(1.75rem, 2.6vw, 2.375rem);
   }
   .cover {
     margin-block: var(--space-3);

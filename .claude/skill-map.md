@@ -17,6 +17,7 @@ Cập nhật: 21/12/2026
 | web-design-guidelines | plugin | máy | 10 | Chính | Cần mạng |
 | /simplify | lệnh có sẵn | máy | 11 | Chính (bước dọn) | Tạm thay unslop (chưa cài) |
 | graphify | CLI + skill | máy | 2 | — | Không cần: dự án nhỏ, quen |
+| deslop-please | CLI (Rust) | chỉ ở Chat | 11 | Phụ | Không cài trên máy Huy. Chat chạy khi duyệt; Code ghi "chưa chạy deslop-please" trong báo cáo |
 
 ## Ghi đè so với mặc định
 

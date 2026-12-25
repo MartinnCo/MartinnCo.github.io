@@ -4,9 +4,7 @@ import { NAV } from "../../lib/nav";
 
 <nav class="menu" aria-label="Main">
   {NAV.map((item) => (
-    <a href={item.href}>
-      <span data-label={item.label}>{item.label}</span>
-    </a>
+    <a href={item.href}>{item.label}</a>
   ))}
 </nav>
 
@@ -17,30 +15,17 @@ import { NAV } from "../../lib/nav";
     gap: var(--space-1) var(--space-3);
   }
   .menu a {
-    display: inline-block;
-    overflow: hidden;
     font-family: var(--font-mono);
     font-size: 0.8125rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--color-muted);
-    text-decoration: none;
-  }
-  /* The label slides up and a copy in the hover colour slides in from below. */
-  .menu span {
-    position: relative;
-    display: block;
     line-height: 2.75rem;
-    transition: transform var(--duration) ease;
+    text-decoration: none;
+    transition: color var(--duration);
   }
-  .menu span::after {
-    content: attr(data-label);
-    position: absolute;
-    inset: 100% 0 auto;
+  .menu a:is(:hover, :focus-visible) {
     color: var(--color-accent-2);
-  }
-  .menu a:is(:hover, :focus-visible) span {
-    transform: translateY(-100%);
   }
   @media (max-width: 760px) {
     .menu {

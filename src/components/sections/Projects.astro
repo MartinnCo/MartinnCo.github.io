@@ -1,12 +1,9 @@
 ---
-import { getCollection } from "astro:content";
+import ProjectCard from "../ui/ProjectCard.astro";
 import SectionHeading from "../ui/SectionHeading.astro";
-import WorkCard from "../ui/WorkCard.astro";
-import { hasDetailPage } from "../../lib/projects";
+import { getProjects } from "../../lib/projects";
 
-const projects = (await getCollection("projects")).sort(
-  (a, b) => a.data.order - b.data.order,
-);
+const projects = await getProjects();
 ---
 
 <section class="section" aria-labelledby="projects">
@@ -17,16 +14,7 @@ const projects = (await getCollection("projects")).sort(
   />
   <div class="grid grid--4" data-each>
     {projects.map((project) => (
-      <WorkCard
-        title={project.data.card.title}
-        label={project.data.card.label}
-        cover={project.data.cover}
-        coverDark={project.data.coverDark}
-        href={
-          hasDetailPage(project) ? `/projects/${project.id}` : project.data.repo
-        }
-        external={!hasDetailPage(project)}
-      />
+      <ProjectCard project={project} />
     ))}
   </div>
 </section>

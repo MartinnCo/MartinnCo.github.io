@@ -9,7 +9,6 @@
   --color-accent: #a78bfa;
   --color-accent-2: #6b8cff;
   --color-accent-ink: #0b0a0f;
-  --color-arc: #c4b5fd;
   --color-glow: #a78bfa2e;
   --color-ok: #34d399;
   --color-error: #fca5a5;
@@ -44,7 +43,6 @@
      padding-inline: var(--gutter). The % resolves against the block's width. */
   --content: 90rem;
   --gutter: max(var(--space-page), (100% - var(--content)) / 2);
-  --gutter-end: var(--gutter);
 
   --radius: 0.375rem;
   --duration: 200ms;
@@ -63,7 +61,6 @@
     --color-accent: light-dark(#6d28d9, #a78bfa);
     --color-accent-2: light-dark(#1d4ed8, #6b8cff);
     --color-accent-ink: light-dark(#ffffff, #0b0a0f);
-    --color-arc: light-dark(#7c3aed, #c4b5fd);
     --color-ok: light-dark(#059669, #34d399);
     --color-error: light-dark(#b91c1c, #fca5a5);
     --color-glow: light-dark(#6d28d914, #a78bfa2e);
@@ -74,13 +71,6 @@
   }
   :root[data-theme="dark"] {
     color-scheme: dark;
-  }
-}
-
-/* Room for the section menu on the right edge. */
-@media (min-width: 1100px) {
-  :root {
-    --gutter-end: max(var(--gutter), 10.5rem);
   }
 }
 
@@ -132,7 +122,7 @@ h3 {
 }
 
 .section {
-  padding: var(--space-section) var(--gutter-end) 0 var(--gutter);
+  padding: var(--space-section) var(--gutter) 0;
   scroll-margin-block-start: var(--space-2);
 }
 
@@ -143,6 +133,7 @@ h3 {
   gap: 1.125rem;
 }
 @media (min-width: 761px) {
+  .grid--2,
   .grid--4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -376,6 +367,42 @@ h3 {
   letter-spacing: -0.02em;
   line-height: 1.2;
 }
+/* On detail pages: heading on the left, its text on the right, across the full width. */
+.prose:has(> .band) {
+  max-inline-size: none;
+}
+.band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: var(--space-4) var(--space-3);
+  border-block-start: 1px solid var(--color-line);
+}
+.band > h2 {
+  margin-block: 0 var(--space-2);
+}
+@media (min-width: 1000px) {
+  .band {
+    grid-template-columns: 16rem minmax(0, 1fr);
+    column-gap: var(--space-5);
+  }
+  .band > * {
+    grid-column: 2;
+  }
+  .band > h2 {
+    grid-area: 1 / 1 / span 20;
+  }
+  .band > p {
+    max-inline-size: 80ch;
+  }
+  .band > ul:not(.stack) {
+    columns: 2;
+    column-gap: var(--space-5);
+  }
+  .band li {
+    break-inside: avoid;
+  }
+}
+
 section > .prose > h2:first-child {
   margin-block-start: var(--space-5);
 }
@@ -390,10 +417,10 @@ section > .prose > h2:first-child {
 .prose :is(p, ul, ol) {
   margin: 0 0 var(--space-2);
 }
-.prose :is(ul, ol) {
+.prose :is(ul, ol):not(.stack) {
   padding-inline-start: var(--space-3);
 }
-.prose li {
+.prose li:not(.stack li) {
   margin-block-end: var(--space-1);
 }
 .prose li::marker {

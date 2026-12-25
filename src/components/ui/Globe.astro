@@ -1,7 +1,7 @@
 <canvas
   class="globe"
   role="img"
-  aria-label="Rotating globe of data points"
+  aria-label="Rotating globe drawn with dots"
 ></canvas>
 
 <script>
@@ -17,13 +17,18 @@
 </script>
 
 <style>
-  /* lib/globe.ts reads these: points, mesh and arcs. */
+  /* The canvas is the sea; lib/globe.ts draws the land in this colour. */
   .globe {
     color: var(--color-accent);
-    outline-color: var(--color-accent-2);
-    caret-color: var(--color-arc);
+    border: 1px solid color-mix(in srgb, var(--color-accent-2) 35%, transparent);
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 35% 35%,
+      transparent,
+      color-mix(in srgb, var(--color-accent-2) 16%, transparent)
+    );
     display: none;
-    inline-size: min(100%, 35rem);
+    inline-size: min(100%, 33rem);
     aspect-ratio: 1;
     justify-self: center;
   }

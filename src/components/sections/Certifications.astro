@@ -18,7 +18,7 @@ const certifications = (await getCollection("certifications")).sort(
   />
   <ul class="grid grid--4" data-each>
     {certifications.map(({ data }) => (
-      <li class:list={["panel", { "panel--link": data.credentialUrl }]}>
+      <li class="panel panel--link">
         <span
           class="tile"
           aria-hidden="true"

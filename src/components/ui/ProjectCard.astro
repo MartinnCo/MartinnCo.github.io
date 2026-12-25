@@ -1,0 +1,29 @@
+---
+import type { CollectionEntry } from "astro:content";
+import WorkCard from "./WorkCard.astro";
+import { hasDetailPage } from "../../lib/projects";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+  /** Show the project's summary under the title. */
+  summary?: boolean;
+  wide?: boolean;
+}
+
+const { project, summary = false, wide = false } = Astro.props;
+const { id, data } = project;
+const internal = hasDetailPage(project);
+---
+
+<WorkCard
+  title={data.card.title}
+  label={data.card.label}
+  period={data.period}
+  status={data.status}
+  summary={summary ? data.summary : undefined}
+  wide={wide}
+  cover={data.cover}
+  coverDark={data.coverDark}
+  href={internal ? `/projects/${id}` : data.repo}
+  external={!internal}
+/>

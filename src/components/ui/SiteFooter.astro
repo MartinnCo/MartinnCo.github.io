@@ -75,12 +75,13 @@ const COLUMNS = [
 <style>
   .footer {
     display: grid;
-    grid-template-columns: 1.5fr 0.7fr 0.9fr 1.1fr 1fr;
+    grid-template-columns: minmax(0, 1.7fr) auto auto auto 13.75rem;
+    justify-content: space-between;
     align-items: start;
-    gap: var(--space-4) var(--space-3);
+    gap: var(--space-4);
     margin-block-start: var(--space-section);
     /* The assistant button and the section pill sit over the space below. */
-    padding: var(--space-5) var(--gutter-end) 5rem var(--gutter);
+    padding: var(--space-5) var(--gutter) 5rem;
     border-block-start: 1px solid var(--color-line);
     font-size: 0.9375rem;
   }
@@ -145,6 +146,9 @@ const COLUMNS = [
   /* The assistant needs JavaScript. */
   :global(html:not(.js)) button {
     display: none;
+  }
+  .map p {
+    text-align: center;
   }
   .map :global(svg) {
     display: block;

@@ -4,17 +4,17 @@ card: { title: "Daily Procurement Spend Forecasting", label: "SDI · self-initia
 summary: "A self-initiated forecasting pipeline that predicts daily purchasing spend from order history."
 role: "Self-initiated, built alone"
 period: "Jun 2024 – Aug 2024"
+start: "2024-06"
+end: "2024-08"
+employer: sdi-procurement-analytics
 context: "Self-initiated project at SDI · company data not published"
 stack: ["Python", "pandas", "scikit-learn Pipeline", "XGBoost", "Random Forest", "Gaussian Process", "ARIMA", "TensorFlow/Keras (LSTM, GRU, RNN)"]
 repo: ""
-featured: true
 cover: ../../assets/diagrams/procurement-spend-forecasting-light.svg
 coverDark: ../../assets/diagrams/procurement-spend-forecasting-dark.svg
 coverAlt: "Forecasting pipeline: purchase orders from two sites aggregated into daily spend, a scikit-learn feature pipeline with calendar, lag and rolling features, a time-based split, XGBoost compared with Random Forest, Gaussian Process, ARIMA and LSTM, GRU and RNN models, and evaluation with RMSE, MAE, R² and forecast-versus-actual variance."
-order: 3
 ---
 
-Part of [my work at SDI](/experience/sdi-procurement-analytics).
 
 ## Problem
 

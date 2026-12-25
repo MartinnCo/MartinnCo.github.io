@@ -16,9 +16,9 @@ const { skills } = Astro.props;
     label="06 / Tools & skills"
     title={["What I work with"]}
   />
-  <div data-each>
-    {skills.map(({ group, items }) => (
-      <div class="row">
+  <div class="grid grid--2" data-each>
+    {skills.map(({ group, items, example }) => (
+      <article class="panel panel--link">
         <h3>{group}</h3>
         <ul>
           {items.map(({ name, icon, mark }) => (
@@ -34,19 +34,19 @@ const { skills } = Astro.props;
             </li>
           ))}
         </ul>
-      </div>
+        <a class="example" href={example.href}>
+          See it in use: {example.label} →
+        </a>
+      </article>
     ))}
   </div>
 </section>
 
 <style>
-  .row {
+  .panel {
     display: grid;
-    grid-template-columns: 12.5rem 1fr;
-    align-items: center;
+    grid-template-rows: auto 1fr auto;
     gap: var(--space-2);
-    padding-block: 0.875rem;
-    border-block-start: 1px dashed var(--color-line);
   }
   h3 {
     margin: 0;
@@ -62,6 +62,7 @@ const { skills } = Astro.props;
     padding: 0;
     list-style: none;
     display: flex;
+    align-content: start;
     flex-wrap: wrap;
     gap: 0.625rem;
   }
@@ -85,9 +86,9 @@ const { skills } = Astro.props;
     text-align: center;
     color: var(--color-accent);
   }
-  @media (max-width: 760px) {
-    .row {
-      grid-template-columns: minmax(0, 1fr);
-    }
+  .example {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--color-accent);
   }
 </style>

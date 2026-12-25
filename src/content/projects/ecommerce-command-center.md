@@ -1,9 +1,11 @@
 ---
 title: "E-Commerce & Smart Logistics Command Center"
-card: { title: "E-Commerce & Smart Logistics Command Center", label: "Completed · May 2026" }
+card: { title: "E-Commerce & Smart Logistics Command Center", label: "Power BI dashboard" }
 summary: "A three-page Power BI dashboard for a fictional Vietnamese e-commerce and logistics business, built end to end on synthetic data."
 status: "Completed"
 period: "May 2026"
+start: "2026-05"
+end: "2026-05"
 context: "Personal project · synthetic data"
 stack: ["Power BI Desktop (PBIP, PBIR, TMDL)", "DAX", "Power Query", "Python (pandas, numpy)", "Power BI Modeling MCP", "Claude", "Git"]
 repo: "https://github.com/MartinnCo/powerbi-command-center"
@@ -34,8 +36,6 @@ gallery:
   - image: ../../assets/projects/ecommerce-command-center/logistics-sla.png
     alt: "Logistics and SLA Performance page: KPI cards, an SLA gauge, average delivery hours versus target by hub, late and return rate by region, and weekly delivery hours versus target."
     caption: "Logistics & SLA Performance: are we delivering on time?"
-featured: true
-order: 6
 ---
 
 ## Problem

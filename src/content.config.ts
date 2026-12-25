@@ -1,4 +1,4 @@
-import { defineCollection, type SchemaContext } from "astro:content";
+import { defineCollection, reference, type SchemaContext } from "astro:content";
 import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
 import {
@@ -15,10 +15,16 @@ const brandIcon = z.enum(
 const hexIcon = z.enum(
   Object.keys(HEX_ICONS) as [HexIconName, ...HexIconName[]],
 );
+const month = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/);
 const exactlyOne = (...values: unknown[]) =>
   values.filter((value) => value !== undefined).length === 1;
 
-// Card fields shared by experience and projects; no cover means a placeholder is shown.
+// Key figures near the top of a detail page.
+const glance = z
+  .array(z.object({ value: z.string(), label: z.string() }))
+  .default([]);
+
+// No cover means a placeholder is shown.
 // coverDark, when set, replaces cover in the dark theme.
 const cardFields = (image: SchemaContext["image"]) => ({
   cover: image().optional(),
@@ -39,7 +45,6 @@ const experience = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/experience" }),
   schema: ({ image }) =>
     z.object({
-      ...cardFields(image),
       title: z.string(),
       summary: z.string(),
       role: z.string(),
@@ -53,7 +58,7 @@ const experience = defineCollection({
         logo: image(),
       }),
       stack: z.array(z.string()),
-      featured: z.boolean(),
+      glance,
       order: z.number().int(),
     }),
 });
@@ -71,6 +76,12 @@ const projects = defineCollection({
       status: z.enum(["In progress", "Completed"]).optional(),
       stage: z.string().optional(),
       period: z.string(),
+      // YYYY-MM, for sorting newest first; no end means ongoing.
+      start: month,
+      end: month.optional(),
+      // The job it was part of; personal projects have none.
+      employer: reference("experience").optional(),
+      glance,
       context: z.string().optional(),
       stack: z.array(z.string()),
       repo: optionalUrl,
@@ -85,8 +96,6 @@ const projects = defineCollection({
         })
         .optional(),
       gallery: z.array(figure(image)).optional(),
-      featured: z.boolean(),
-      order: z.number().int(),
     }),
 });
 
@@ -175,6 +184,8 @@ const site = defineCollection({
     skills: z.array(
       z.object({
         group: z.string(),
+        // A project that shows these tools in use.
+        example: z.object({ label: z.string(), href: z.string() }),
         items: z.array(
           z
             .object({

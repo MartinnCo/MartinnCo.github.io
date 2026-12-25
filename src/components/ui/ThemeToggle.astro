@@ -8,14 +8,15 @@
   hidden
 >
   <span class="track" aria-hidden="true">
-    <svg viewBox="0 0 24 24" focusable="false">
-      <circle cx="12" cy="12" r="4"></circle>
-      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
-    </svg>
-    <svg viewBox="0 0 24 24" focusable="false">
-      <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"></path>
-    </svg>
-    <span class="knob"></span>
+    <span class="knob">
+      <svg class="sun" viewBox="0 0 24 24" focusable="false">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+      </svg>
+      <svg class="moon" viewBox="0 0 24 24" focusable="false">
+        <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"></path>
+      </svg>
+    </span>
   </span>
 </button>
 
@@ -80,15 +81,11 @@
       display: none;
     }
   }
-  /* Sun on the left, moon on the right; the knob covers the active theme's icon. */
+  /* The knob carries the icon of the active theme: sun on the left, moon on the right. */
   .track {
     position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
     inline-size: 64px;
     block-size: 32px;
-    padding-inline: 7px;
     border: 1px solid var(--color-line);
     border-radius: 999px;
     background: var(--color-surface);
@@ -110,6 +107,9 @@
   }
   .knob {
     position: absolute;
+    display: grid;
+    place-items: center;
+    color: var(--color-accent-ink);
     inset-block-start: 2px;
     inset-inline-start: 2px;
     inline-size: 26px;
@@ -122,6 +122,13 @@
   [aria-checked="true"] .knob {
     translate: 32px 0;
     background: var(--color-ink);
+  }
+  .moon,
+  [aria-checked="true"] .sun {
+    display: none;
+  }
+  [aria-checked="true"] .moon {
+    display: block;
   }
   svg {
     inline-size: 16px;

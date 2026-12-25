@@ -2,11 +2,13 @@
 title: "Portfolio Risk Lab: Monte Carlo VaR"
 card: { title: "Portfolio Risk Lab", label: "Monte Carlo VaR" }
 summary: "How much could a stock portfolio lose in a day or a month? Four ways to estimate it, each tested against 2,479 days of real market history."
+status: "Completed"
 period: "Nov – Dec 2026"
+start: "2026-11"
+end: "2026-12"
 context: "Personal project · real market data"
 stack: ["Python (uv)", "NumPy", "SciPy", "Apache Iceberg (PyIceberg)", "pandas", "PyArrow", "Plotly", "pytest", "Claude", "Git"]
 repo: "https://github.com/MartinnCo/portfolio-risk-lab"
-featured: false
 cover: ../../assets/projects/portfolio-risk-lab/report-light.png
 coverDark: ../../assets/projects/portfolio-risk-lab/report-dark.png
 coverAlt: "Top of the risk report, titled How much could this stock portfolio lose? Four cards show a 99% one-day VaR of 3.29%, a 99% 21-day VaR of 12.17%, a rise of 1.51 times if all correlations go to 0.8, and a fall of 35.5% in the 2020 COVID crash."
@@ -46,7 +48,6 @@ gallery:
     imageDark: ../../assets/projects/portfolio-risk-lab/risk-share-dark.png
     alt: "Bar chart of each stock's share of the parametric VaR: TSLA 33.8%, NVDA 22.7%, AAPL 14.8%, MSFT 13.2%, JPM 10.7%, PEP 3.3%, KO 1.6%."
     caption: "Risk share: equal money, unequal risk"
-order: 4
 ---
 
 ## Question

@@ -60,6 +60,7 @@ screenshots/     # ảnh playwright-cli chụp (không commit)
 - `npm run build`
 - `npm run check` (`astro check`)
 - `npm run format` (Prettier)
+- `deslop-please`: chạy sau mỗi lần viết code, theo `AGENTS.md`
 - Mỗi bước giao diện: playwright-cli chụp 1440px và 390px vào `screenshots/`.
 - Trước khi publish: không còn `[[TODO` trong `src/content/`; web-design-guidelines, `/a11y`, `/webperf` không còn lỗi mức cao.
 
@@ -90,3 +91,7 @@ screenshots/     # ảnh playwright-cli chụp (không commit)
 - Chạy lệnh tải/cài từ mạng.
 - Dùng 21st để tạo component mới (tốn credit).
 - Thêm dependency mới.
+
+## Quy tắc chung cho mọi agent
+
+@AGENTS.md

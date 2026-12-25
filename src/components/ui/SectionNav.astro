@@ -134,10 +134,10 @@ const { sections } = Astro.props;
     box-shadow: 0 0 0 0.25rem var(--color-glow);
   }
 
-  /* Desktop: dots on a line, inside the wider right gutter. */
+  /* Desktop: dots on a line inside the right gutter; labels open over the page. */
   .rail {
     inset-block-start: 50%;
-    inset-inline-end: 1rem;
+    inset-inline-end: 0.5rem;
     translate: 0 -50%;
   }
   .rail::before,
@@ -152,21 +152,36 @@ const { sections } = Astro.props;
     inset-inline-end: 0.625rem;
   }
   .rail a {
+    position: relative;
     justify-content: flex-end;
-    gap: 0.625rem;
-    min-inline-size: 2.75rem;
+    inline-size: 2rem;
     padding-inline-end: 0.25rem;
     line-height: 1.2;
     text-align: end;
   }
+  /* Out of the flow, so a hidden label never covers what is under it. */
   .rail span {
-    max-inline-size: 7rem;
+    position: absolute;
+    inset-inline-end: 100%;
+    inline-size: max-content;
+    max-inline-size: 9rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius);
+    background: var(--color-bg);
+    visibility: hidden;
     opacity: 0;
     transition: opacity 200ms;
   }
-  .rail:is(:hover, :focus-within) span,
-  .rail [aria-current] span {
+  .rail:is(:hover, :focus-within) span {
+    visibility: visible;
     opacity: 1;
+  }
+  /* Wide screens have room for the current label beside the content. */
+  @media (min-width: 1800px) {
+    .rail [aria-current] span {
+      visibility: visible;
+      opacity: 1;
+    }
   }
 
   /* Phones and tablets: a pill that opens a sheet. */

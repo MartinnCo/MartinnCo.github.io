@@ -5,16 +5,32 @@ import CardCover from "./CardCover.astro";
 interface Props {
   title: string;
   label: string;
+  period: string;
+  status?: string;
+  summary?: string;
+  /** A row, with the image left and the text right. */
+  wide?: boolean;
   href: string;
   external?: boolean;
   cover?: ImageMetadata;
   coverDark?: ImageMetadata;
 }
 
-const { title, label, href, external = false, cover, coverDark } = Astro.props;
+const {
+  title,
+  label,
+  period,
+  status,
+  summary,
+  wide = false,
+  href,
+  external = false,
+  cover,
+  coverDark,
+} = Astro.props;
 ---
 
-<article class="panel panel--link">
+<article class:list={["panel panel--link", { wide }]}>
   <CardCover
     cover={cover}
     coverDark={coverDark}
@@ -30,7 +46,9 @@ const { title, label, href, external = false, cover, coverDark } = Astro.props;
           )}
         </a>
       </h3>
-      <p>{label}</p>
+      <p class="period">{period}</p>
+      <p>{[status, label].filter(Boolean).join(" · ")}</p>
+      {summary && <p class="summary">{summary}</p>}
     </div>
     <span class="go" aria-hidden="true">
       {external ? "↗\uFE0E" : "→"}
@@ -50,6 +68,7 @@ const { title, label, href, external = false, cover, coverDark } = Astro.props;
     padding: var(--space-2);
   }
   h3 {
+    margin: 0;
     font-size: 1rem;
     letter-spacing: 0;
     text-transform: none;
@@ -61,6 +80,31 @@ const { title, label, href, external = false, cover, coverDark } = Astro.props;
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--color-muted);
+  }
+  .period {
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--color-ink);
+  }
+  .summary {
+    margin-block-start: var(--space-1);
+    font-family: inherit;
+    font-size: 1rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  @media (min-width: 761px) {
+    .wide {
+      display: grid;
+      grid-template-columns: 2fr 3fr;
+      align-items: center;
+    }
+    .wide .body {
+      padding: var(--space-3);
+    }
+    .wide h3 {
+      font-size: 1.25rem;
+    }
   }
   .go {
     flex: none;

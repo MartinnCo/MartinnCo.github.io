@@ -1,13 +1,13 @@
 ---
 title: "Semantic Studio"
-card: { title: "Semantic Studio", label: "In progress · Semantic layer" }
+card: { title: "Semantic Studio", label: "Semantic layer" }
 summary: "A browser studio for defining KPIs once and using the same number everywhere. It joins tables on a diagram, checks the model against the data, and blocks publishing while errors remain."
 status: "In progress"
 period: "Dec 2026 – present"
+start: "2026-12"
 context: "Personal project · synthetic data"
 stack: ["Semantic layer", "Data modelling", "SQL", "JavaScript", "Python"]
 repo: ""
-featured: true
 cover: ../../assets/projects/semantic-studio/overview.webp
 coverAlt: "Studio overview for the HR sample model: headcount of 2,155, 8 of 8 saved questions matching, 11 tables, 20 joins and 20 KPIs"
 diagrams:
@@ -64,7 +64,6 @@ gallery:
   - image: ../../assets/projects/semantic-studio/phone-dashboard.webp
     alt: "HR dashboard on a phone."
     caption: "Dashboard on a phone"
-order: 1
 ---
 
 ## The problem

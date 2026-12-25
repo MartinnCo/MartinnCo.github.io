@@ -1,7 +1,9 @@
 ---
 import { getCollection, render } from "astro:content";
 import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
+import ProjectCard from "../../components/ui/ProjectCard.astro";
 import { toSections } from "../../lib/nav";
+import { getProjects } from "../../lib/projects";
 
 export async function getStaticPaths() {
   const experience = await getCollection("experience");
@@ -13,7 +15,8 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { data } = entry;
-const { Content, headings } = await render(entry);
+const projects = await getProjects(entry.id);
+const { headings } = await render(entry);
 ---
 
 <CaseStudyLayout
@@ -25,11 +28,39 @@ const { Content, headings } = await render(entry);
     { label: "Period", value: data.period },
     { label: "Organisation", value: data.client },
   ]}
+  glance={data.glance}
   stack={data.stack}
-  cover={data.cover}
-  coverDark={data.coverDark}
-  coverAlt={data.coverAlt}
-  sections={toSections(headings)}
+  html={entry.rendered?.html}
+  sections={[...toSections(headings), { id: "projects", label: "Projects" }]}
 >
-  <Content />
+  <section slot="after" class="projects" aria-labelledby="projects">
+    <h2 id="projects">Projects in this job</h2>
+    <div class="cards" style={`--columns: ${projects.length}`}>
+      {projects.map((project) => (
+        <ProjectCard project={project} summary wide={projects.length === 1} />
+      ))}
+    </div>
+  </section>
 </CaseStudyLayout>
+
+<style>
+  .projects {
+    padding-block-start: var(--space-4);
+    border-block-start: 1px solid var(--color-line);
+  }
+  h2 {
+    margin: 0 0 var(--space-3);
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+  .cards {
+    display: grid;
+    gap: 1.125rem;
+  }
+  @media (min-width: 761px) {
+    .cards {
+      grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    }
+  }
+</style>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 -95 1200 750" role="img" aria-labelledby="t d" font-family="Inter, 'IBM Plex Sans', system-ui, sans-serif"><title id="t">Data lake upgrade proposal</title><desc id="d">Proposal flow: the current Hadoop data lake and its daily billing jobs are assessed, upgrade options are compared, and a phased proposal covers platform migration, daily data-quality checks, access control and a customer-churn pilot.</desc><defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" fill="#1d4ed8"/></marker></defs><rect y="-95" width="1200" height="750" fill="#f3f5f6"/>
+<text x="40" y="-30" font-size="16" font-weight="500" text-anchor="start" fill="#56616b" font-family="ui-monospace, Consolas, monospace" letter-spacing="1.5">DATA LAKE UPGRADE · FROM ASSESSMENT TO PROPOSAL</text>
+<rect x="40" y="220" width="230" height="120" rx="10" fill="#ffffff" stroke="#9aa3ac" stroke-width="1.4"/>
+<text x="155.0" y="266.0" font-size="19" font-weight="600" text-anchor="middle" fill="#12171c">Current data lake</text>
+<text x="155.0" y="288.0" font-size="15.5" font-weight="400" text-anchor="middle" fill="#56616b">Hadoop</text>
+<text x="155.0" y="308.0" font-size="15.5" font-weight="400" text-anchor="middle" fill="#56616b">daily billing ingestion jobs</text>
+<rect x="330" y="230" width="180" height="100" rx="10" fill="#ffffff" stroke="#9aa3ac" stroke-width="1.4"/>
+<text x="420.0" y="276.0" font-size="19" font-weight="600" text-anchor="middle" fill="#12171c">Assess</text>
+<text x="420.0" y="298.0" font-size="15.5" font-weight="400" text-anchor="middle" fill="#56616b">platform and jobs</text>
+<rect x="570" y="230" width="180" height="100" rx="10" fill="#ffffff" stroke="#9aa3ac" stroke-width="1.4"/>
+<text x="660.0" y="276.0" font-size="19" font-weight="600" text-anchor="middle" fill="#12171c">Compare</text>
+<text x="660.0" y="298.0" font-size="15.5" font-weight="400" text-anchor="middle" fill="#56616b">upgrade options</text>
+<rect x="810" y="84" width="350" height="412" rx="12" fill="#eaedf0" stroke="#6d28d9" stroke-opacity=".5" stroke-width="1.4"/>
+<text x="828" y="110" font-size="13" font-weight="600" text-anchor="start" fill="#6d28d9" font-family="ui-monospace, Consolas, monospace" letter-spacing="1.5">PHASED PROPOSAL</text>
+<rect x="835" y="128" width="300" height="72" rx="10" fill="#ede7fa" stroke="#6d28d9" stroke-width="2"/>
+<text x="985.0" y="170.0" font-size="19" font-weight="600" text-anchor="middle" fill="#12171c">Platform migration</text>
+<rect x="835" y="218" width="300" height="72" rx="10" fill="#ffffff" stroke="#9aa3ac" stroke-width="1.4"/>
+<text x="985.0" y="260.0" font-size="19" font-weight="600" text-anchor="middle" fill="#12171c">Daily data-quality checks</text>
+<rect x="835" y="308" width="300" height="72" rx="10" fill="#ffffff" stroke="#9aa3ac" stroke-width="1.4"/>
+<text x="985.0" y="350.0" font-size="19" font-weight="600" text-anchor="middle" fill="#12171c">Access control</text>
+<rect x="835" y="398" width="300" height="72" rx="10" fill="#ffffff" stroke="#9aa3ac" stroke-width="1.4"/>
+<text x="985.0" y="440.0" font-size="19" font-weight="600" text-anchor="middle" fill="#12171c">Customer-churn pilot</text>
+<path d="M270 280H327" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#a)"/>
+<path d="M510 280H567" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#a)"/>
+<path d="M750 280H807" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#a)"/>
+</svg>
