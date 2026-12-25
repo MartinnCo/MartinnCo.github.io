@@ -12,7 +12,7 @@ card:
 stack: ["Kafka", "Debezium", "Spark", "Iceberg", "Trino", "Airflow", "PostgreSQL", "OpenMetadata"]
 cover: ../../assets/diagrams/lakehouse-architecture-light.svg
 coverDark: ../../assets/diagrams/lakehouse-architecture-dark.svg
-coverAlt: "Data flow: 3 live source systems (of 18 planned) are ingested with Debezium CDC into Kafka plus batch loads, orchestrated by Airflow, into an Apache Iceberg lakehouse on HDFS with a Hive Metastore catalog and Bronze, Silver and Gold layers, transformed with Spark SQL and queried with Trino. Master Data Management builds golden records between Silver and Gold. KPI marts in PostgreSQL read only from Gold and serve Superset dashboards and an AI assistant through MCP, supported by OpenMetadata, data quality rules per layer and Ranger access control."
+coverAlt: "Data flow: 3 live source systems (of 18 planned) are ingested with Debezium CDC into Kafka plus batch loads, orchestrated by Airflow, into an Apache Iceberg lakehouse on HDFS with a Hive Metastore catalog and Bronze, Silver and Gold layers, transformed with Spark SQL and queried with Trino. Master Data Management builds golden records between Silver and Gold. KPI marts in PostgreSQL read only from Gold and serve Superset dashboards (synced from the marts via Kafka CDC) and an AI assistant through MCP, supported by OpenMetadata, data quality rules per layer and Ranger access control."
 featured: true
 order: 1
 ---
