@@ -76,7 +76,7 @@ const configured = Boolean(service && template && key);
         ))}
       </select>
     </label>
-    <div class="wide">
+    <div class="wide message">
       <label>
         Message
         <textarea
@@ -95,20 +95,18 @@ const configured = Boolean(service && template && key);
       Website
       <input name="website" tabindex="-1" autocomplete="off" />
     </label>
-    <button type="submit" class="button button--primary">
-      Send message →
-    </button>
+    <div class="wide end">
+      <button type="submit" class="button button--primary">
+        Send message →
+      </button>
+      <p class="status" role="status">
+        <span data-status></span>{" "}
+        <a href={`mailto:${email}`} data-fallback hidden>
+          Email me instead
+        </a>
+      </p>
+    </div>
   </fieldset>
-  <p class="status" role="status">
-    <span data-status></span>
-    <a href={`mailto:${email}`} data-fallback hidden>
-      Email me instead
-    </a>
-  </p>
-  <p class="small">
-    Your message is sent to my inbox through EmailJS. I don't store it on this
-    site.
-  </p>
 </form>
 
 <script>
@@ -238,12 +236,16 @@ const configured = Boolean(service && template && key);
 
 <style>
   form {
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: var(--space-2);
   }
+  /* The message row takes the height left over, so both columns end together. */
   fieldset {
+    flex: 1;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto 1fr auto;
     align-items: start;
     gap: var(--space-2);
     margin: 0;
@@ -259,6 +261,15 @@ const configured = Boolean(service && template && key);
   }
   .wide {
     grid-column: 1 / -1;
+  }
+  .message {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+  }
+  .message label {
+    flex: 1;
+    grid-template-rows: auto 1fr;
   }
   input,
   select,
@@ -289,12 +300,20 @@ const configured = Boolean(service && template && key);
     position: absolute;
     inset-inline-start: -999rem;
   }
+  /* The button comes first in the markup; the status sits to its left. */
+  .end {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: var(--space-2);
+  }
   button {
-    grid-column: 1 / -1;
-    justify-self: end;
+    flex: none;
     cursor: pointer;
   }
-  fieldset:disabled {
+  /* All but the status, which has to stay readable while sending. */
+  fieldset:disabled :is(label, button) {
     opacity: 0.6;
   }
   fieldset:disabled button {
@@ -303,23 +322,22 @@ const configured = Boolean(service && template && key);
   p {
     margin: 0;
   }
-  .status:not(:has([data-status]:not(:empty))) {
-    margin-block-start: calc(-1 * var(--space-2));
-  }
-  .small {
-    font-size: 0.875rem;
-    color: var(--color-muted);
-  }
   a {
     color: var(--color-accent);
   }
   @media (max-width: 760px) {
     fieldset {
-      grid-template-columns: minmax(0, 1fr);
+      grid-template: none / minmax(0, 1fr);
     }
-    /* The assistant button floats over the right edge. */
+    .end {
+      flex-direction: column;
+      align-items: stretch;
+    }
     button {
-      justify-self: start;
+      justify-content: center;
+    }
+    .status:has([data-status]:not(:empty)) {
+      margin-block-start: var(--space-2);
     }
   }
 </style>
